@@ -3,177 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام شجرة العائلة - موسى محمد الفكي سعد</title>
+    <title>شجرة عائلة موسى محمد الفكي سعد</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #f8fafc;
-            --dot-color: #e2e8f0;
-            --line-color: #cbd5e1;
-            --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --muted-text: #64748b;
-            --border-color: #e2e8f0;
-            --header-bg: #0f172a;
-            --accent: #059669;
+            --bg-main: #f8fafc; --dot-color: #e2e8f0; --line-color: #cbd5e1;
+            --card-bg: #ffffff; --text-main: #1e293b; --muted-text: #64748b;
+            --border-color: #e2e8f0; --header-bg: #0f172a; --accent: #059669;
         }
-
         body[data-theme="dark"] {
-            --bg-main: #0b1120;
-            --dot-color: #1e293b;
-            --line-color: #334155;
-            --card-bg: #1e293b;
-            --text-main: #f1f5f9;
-            --muted-text: #94a3b8;
-            --border-color: #334155;
-            --header-bg: #020617;
-            --accent: #10b981;
+            --bg-main: #0b1120; --dot-color: #1e293b; --line-color: #334155;
+            --card-bg: #1e293b; --text-main: #f1f5f9; --muted-text: #94a3b8;
+            --border-color: #334155; --header-bg: #020617; --accent: #10b981;
         }
-
         body[data-theme="emerald"] {
-            --bg-main: #f0fdf4;
-            --dot-color: #bbf7d0;
-            --line-color: #86efac;
-            --card-bg: #ffffff;
-            --text-main: #064e3b;
-            --muted-text: #047857;
-            --border-color: #a7f3d0;
-            --header-bg: #064e3b;
-            --accent: #059669;
+            --bg-main: #f0fdf4; --dot-color: #bbf7d0; --line-color: #86efac;
+            --card-bg: #ffffff; --text-main: #064e3b; --muted-text: #047857;
+            --border-color: #a7f3d0; --header-bg: #064e3b; --accent: #059669;
         }
-
         body {
             font-family: 'Tajawal', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
+            background-color: var(--bg-main); color: var(--text-main);
             transition: background-color 0.25s ease, color 0.25s ease;
         }
-
         .bg-pattern {
             background-color: var(--bg-main);
             background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
             background-size: 20px 20px;
         }
-
-        .themed-header {
-            background-color: var(--header-bg);
-        }
-
-        .themed-card {
-            background-color: var(--card-bg);
-            border-color: var(--border-color);
-            color: var(--text-main);
-        }
-
-        .tree-line-v {
-            position: absolute;
-            right: 19px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background-color: var(--line-color);
-        }
-
-        .tree-item {
-            position: relative;
-        }
-
-        .tree-item::before {
-            content: "";
-            position: absolute;
-            right: -17px;
-            top: 20px;
-            width: 16px;
-            height: 2px;
-            background-color: var(--line-color);
-        }
-
-        .tree-item:last-child > .tree-line-v-fix {
-            position: absolute;
-            right: -19px;
-            top: 20px;
-            bottom: 0;
-            width: 4px;
-            background-color: var(--bg-main);
-        }
-
-        /* Generation Color Palettes (Light & Emerald) */
+        .themed-header { background-color: var(--header-bg); }
+        .themed-card { background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-main); }
+        .tree-line-v { position: absolute; right: 19px; top: 0; bottom: 0; width: 2px; background-color: var(--line-color); }
+        .tree-item { position: relative; }
+        .tree-item::before { content: ""; position: absolute; right: -17px; top: 20px; width: 16px; height: 2px; background-color: var(--line-color); }
+        .tree-item:last-child > .tree-line-v-fix { position: absolute; right: -19px; top: 20px; bottom: 0; width: 4px; background-color: var(--bg-main); }
         .gen-style-0 { background-color: #fef3c7; border-color: #f59e0b; border-right-width: 4px; }
         .gen-style-1 { background-color: #e0f2fe; border-color: #0284c7; border-right-width: 4px; }
         .gen-style-2 { background-color: #dcfce7; border-color: #16a34a; border-right-width: 4px; }
         .gen-style-3 { background-color: #f3e8ff; border-color: #9333ea; border-right-width: 4px; }
         .gen-style-4 { background-color: #ffe4e6; border-color: #e11d48; border-right-width: 4px; }
         .gen-style-5 { background-color: #ffedd5; border-color: #ea580c; border-right-width: 4px; }
-
-        /* Generation Color Palettes (Dark Theme) */
-        body[data-theme="dark"] .gen-style-0 { background-color: rgba(245, 158, 11, 0.22); border-color: #f59e0b; }
-        body[data-theme="dark"] .gen-style-1 { background-color: rgba(2, 132, 199, 0.24); border-color: #38bdf8; }
-        body[data-theme="dark"] .gen-style-2 { background-color: rgba(22, 163, 74, 0.24); border-color: #4ade80; }
-        body[data-theme="dark"] .gen-style-3 { background-color: rgba(147, 51, 234, 0.24); border-color: #c084fc; }
-        body[data-theme="dark"] .gen-style-4 { background-color: rgba(225, 29, 72, 0.24); border-color: #fb7185; }
-        body[data-theme="dark"] .gen-style-5 { background-color: rgba(234, 88, 12, 0.24); border-color: #fb923c; }
-
-        .gen-chip-0 { background-color: #fde68a; color: #78350f; }
-        .gen-chip-1 { background-color: #bae6fd; color: #0c4a6e; }
-        .gen-chip-2 { background-color: #bbf7d0; color: #14532d; }
-        .gen-chip-3 { background-color: #e9d5ff; color: #581c87; }
-        .gen-chip-4 { background-color: #fecdd3; color: #881337; }
-        .gen-chip-5 { background-color: #fed7aa; color: #7c2d12; }
-
-        .modal {
-            transition: opacity 0.25s ease;
-        }
-
-        body.modal-active {
-            overflow: hidden;
-        }
-
-        .badge-male {
-            background-color: #dbeafe;
-            color: #1e40af;
-            border: 1px solid #93c5fd;
-        }
-
-        .badge-female {
-            background-color: #fce7f3;
-            color: #9d174d;
-            border: 1px solid #f9a8d4;
-        }
-
-        body[data-theme="dark"] .male-node {
-            background-color: rgba(30, 58, 138, 0.35);
-            border-color: rgba(96, 165, 250, 0.45);
-        }
-
-        body[data-theme="dark"] .female-node {
-            background-color: rgba(131, 24, 67, 0.35);
-            border-color: rgba(244, 114, 182, 0.45);
-        }
-
-        body[data-theme="dark"] .modal-box {
-            background-color: #1e293b;
-            color: #f1f5f9;
-            border: 1px solid #334155;
-        }
-
+        body[data-theme="dark"] .gen-style-0 { background-color: rgba(245,158,11,0.22); border-color:#f59e0b; }
+        body[data-theme="dark"] .gen-style-1 { background-color: rgba(2,132,199,0.24); border-color:#38bdf8; }
+        body[data-theme="dark"] .gen-style-2 { background-color: rgba(22,163,74,0.24); border-color:#4ade80; }
+        body[data-theme="dark"] .gen-style-3 { background-color: rgba(147,51,234,0.24); border-color:#c084fc; }
+        body[data-theme="dark"] .gen-style-4 { background-color: rgba(225,29,72,0.24); border-color:#fb7185; }
+        body[data-theme="dark"] .gen-style-5 { background-color: rgba(234,88,12,0.24); border-color:#fb923c; }
+        .gen-chip-0 { background-color:#fde68a; color:#78350f; }
+        .gen-chip-1 { background-color:#bae6fd; color:#0c4a6e; }
+        .gen-chip-2 { background-color:#bbf7d0; color:#14532d; }
+        .gen-chip-3 { background-color:#e9d5ff; color:#581c87; }
+        .gen-chip-4 { background-color:#fecdd3; color:#881337; }
+        .gen-chip-5 { background-color:#fed7aa; color:#7c2d12; }
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow: hidden; }
+        .badge-male { background-color:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
+        .badge-female { background-color:#fce7f3; color:#9d174d; border:1px solid #f9a8d4; }
+        .male-node { border-right-color:#3b82f6 !important; }
+        .female-node { border-right-color:#ec4899 !important; }
+        body[data-theme="dark"] .male-node { background-color: rgba(30,58,138,0.35); border-color: rgba(96,165,250,0.45); }
+        body[data-theme="dark"] .female-node { background-color: rgba(131,24,67,0.35); border-color: rgba(244,114,182,0.45); }
+        body[data-theme="dark"] .modal-box { background-color:#1e293b; color:#f1f5f9; border:1px solid #334155; }
         body[data-theme="dark"] .modal-box input,
         body[data-theme="dark"] .modal-box select,
-        body[data-theme="dark"] .modal-box textarea {
-            background-color: #0f172a;
-            color: #f1f5f9;
-            border-color: #475569;
+        body[data-theme="dark"] .modal-box textarea { background-color:#0f172a; color:#f1f5f9; border-color:#475569; }
+        body[data-theme="dark"] .modal-box label { color:#e2e8f0; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--accent); outline-offset: 2px;
         }
-
-        body[data-theme="dark"] .modal-box label {
-            color: #e2e8f0;
+        .search-highlight {
+            box-shadow: 0 0 0 3px #10b981, 0 0 12px rgba(16,185,129,0.6) !important;
+            animation: pulse-highlight 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse-highlight {
+            0%,100% { box-shadow: 0 0 0 3px #10b981, 0 0 12px rgba(16,185,129,0.6); }
+            50% { box-shadow: 0 0 0 4px #10b981, 0 0 18px rgba(16,185,129,0.9); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+        @media print {
+            header, .sticky, #search-input, #generation-legend, button, .no-print { display: none !important; }
+            #full-tree-section { border: none !important; box-shadow: none !important; }
+            body { background: white !important; color: black !important; }
+            .tree-item { page-break-inside: avoid; }
         }
     </style>
 </head>
 <body class="bg-pattern min-h-screen flex flex-col" data-theme="light">
 
-    <!-- Header / Navbar -->
     <header class="themed-header text-white shadow-md sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center space-x-3 space-x-reverse">
@@ -182,203 +102,205 @@
                 </div>
                 <div>
                     <h1 class="font-bold text-lg leading-tight">شجرة عائلة موسى محمد الفكي سعد</h1>
-                    <p class="text-xs text-slate-300">نظام إدارة العائلة المدمج - عرض عمودي</p>
+                    <p class="text-xs text-slate-300">نظام إدارة العائلة المدمج</p>
                 </div>
             </div>
-
-            <!-- Stats Header -->
             <div class="flex items-center gap-2 bg-black/25 px-3 py-1.5 rounded-lg text-xs border border-white/15">
-                <span>إجمالي الأفراد: <strong id="stat-total" class="text-emerald-300">0</strong></span>
+                <span>الإجمالي: <strong id="stat-total" class="text-emerald-300">0</strong></span>
                 <span class="opacity-40">|</span>
                 <span>ذكور: <strong id="stat-males" class="text-blue-300">0</strong></span>
                 <span class="opacity-40">|</span>
                 <span>إناث: <strong id="stat-females" class="text-pink-300">0</strong></span>
             </div>
-
-            <!-- Action Tools -->
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openAuthModal()" id="btn-admin-panel" class="bg-amber-600 hover:bg-amber-700 text-white text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1 shadow transition" title="إدارة الصلاحيات">
+                <button onclick="openAuthModal()" id="btn-admin-panel" class="bg-amber-600 hover:bg-amber-700 text-white text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1 shadow transition">
                     <i class="fa-solid fa-user-shield"></i> <span id="admin-btn-text">إدارة</span>
                 </button>
                 <button onclick="checkAuthAndRun(openAddModal)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1 shadow transition">
-                    <i class="fa-solid fa-plus"></i> إضافة فرد
+                    <i class="fa-solid fa-plus"></i> إضافة
                 </button>
                 <button onclick="openKinshipModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1 shadow transition">
-                    <i class="fa-solid fa-people-arrows"></i> صلة القرابة
+                    <i class="fa-solid fa-people-arrows"></i> القرابة
                 </button>
-                <button onclick="toggleCollapseAll()" id="btn-toggle-all" class="bg-white/15 hover:bg-white/25 text-xs px-3 py-2 rounded-lg transition" title="طي/بسط الكل">
+                <button onclick="toggleCollapseAll()" class="bg-white/15 hover:bg-white/25 text-xs px-3 py-2 rounded-lg transition">
                     <i class="fa-solid fa-compress"></i> <span id="toggle-all-text">طي الكل</span>
                 </button>
                 <button onclick="checkAuthAndRun(exportTree)" class="bg-white/15 hover:bg-white/25 text-xs p-2 rounded-lg transition" title="تصدير">
                     <i class="fa-solid fa-download"></i>
                 </button>
-                <button onclick="checkAuthAndRun(confirmResetData)" class="bg-red-900/70 hover:bg-red-800 text-red-100 text-xs p-2 rounded-lg transition" title="إعادة تعيين للشجرة الأصلية">
+                <button onclick="checkAuthAndRun(() => document.getElementById('import-file').click())" class="bg-white/15 hover:bg-white/25 text-xs p-2 rounded-lg transition" title="استيراد">
+                    <i class="fa-solid fa-upload"></i>
+                </button>
+                <input type="file" id="import-file" accept=".json" hidden onchange="importTree(event)">
+                <button onclick="window.print()" class="bg-white/15 hover:bg-white/25 text-xs p-2 rounded-lg transition no-print" title="طباعة">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+                <button onclick="checkAuthAndRun(confirmResetData)" class="bg-red-900/70 hover:bg-red-800 text-red-100 text-xs p-2 rounded-lg transition" title="إعادة تعيين">
                     <i class="fa-solid fa-rotate-right"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Search, Theme Switcher & Filters Toolbar -->
-    <div class="themed-card border-b shadow-sm sticky top-[61px] z-20">
+    <div class="themed-card border-b shadow-sm sticky top-[61px] z-20 no-print">
         <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-3">
             <div class="relative flex-1 min-w-[220px] max-w-md">
                 <i class="fa-solid fa-search absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                <input type="text" id="search-input" oninput="handleSearch()" placeholder="بحث باسم الفرد أو السكن أو الملاحظات..." class="w-full pr-9 pl-4 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <input type="text" id="search-input" oninput="handleSearchDebounced()" placeholder="بحث..." class="w-full pr-9 pl-9 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 text-xs" title="مسح">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-
+            <div id="search-results-counter" class="hidden text-xs font-bold px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300"></div>
             <div class="flex items-center gap-3 text-xs">
-                <!-- Theme Selector -->
                 <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
                     <i class="fa-solid fa-palette text-emerald-600"></i>
                     <label for="theme-select" class="font-bold">الثيم:</label>
                     <select id="theme-select" onchange="changeTheme(this.value)" class="bg-transparent font-bold focus:outline-none cursor-pointer">
-                        <option value="light">نهاري كلاسيكي</option>
-                        <option value="dark">ليلي داكن</option>
-                        <option value="emerald">زمردي هادئ</option>
+                        <option value="light">نهاري</option>
+                        <option value="dark">ليلي</option>
+                        <option value="emerald">زمردي</option>
                     </select>
                 </div>
-
                 <span class="hidden md:inline-block opacity-75">
-                    <i class="fa-solid fa-lock text-amber-500 ml-1"></i> التعديلات محمية بكلمة سر
+                    <i class="fa-solid fa-lock text-amber-500 ml-1"></i> محمي بكلمة سر
                 </span>
             </div>
         </div>
     </div>
 
-    <!-- Main Content -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
-        <!-- Full Tree View Container -->
+        <section id="first-gen-section" class="themed-card rounded-2xl border shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-l from-emerald-900 via-teal-800 to-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i class="fa-solid fa-crown text-amber-300 text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg">أبناء الجيل الأول</h2>
+                        <p class="text-xs text-emerald-100/90">ذرية موسى محمد الفكي سعد</p>
+                    </div>
+                </div>
+                <span id="first-gen-count" class="bg-white/15 border border-white/20 px-3 py-1 rounded-full text-xs font-bold">0</span>
+            </div>
+            <div id="first-gen-grid" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
         <section id="full-tree-section" class="themed-card rounded-2xl border shadow-sm p-4 sm:p-6 overflow-x-auto">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3 mb-4">
                 <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
                     <i class="fa-solid fa-sitemap text-emerald-600"></i>
-                    التسلسل الشجري الكامل للعائلة
+                    التسلسل الشجري الكامل
                 </h2>
                 <div id="generation-legend" class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
-                    <span class="px-2 py-0.5 rounded gen-chip-0">الجيل 0</span>
-                    <span class="px-2 py-0.5 rounded gen-chip-1">الجيل 1</span>
-                    <span class="px-2 py-0.5 rounded gen-chip-2">الجيل 2</span>
-                    <span class="px-2 py-0.5 rounded gen-chip-3">الجيل 3</span>
-                    <span class="px-2 py-0.5 rounded gen-chip-4">الجيل 4</span>
-                    <span class="px-2 py-0.5 rounded gen-chip-5">الجيل 5+</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-0">ج0</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-1">ج1</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-2">ج2</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-3">ج3</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-4">ج4</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-5">ج5+</span>
                 </div>
             </div>
-            <div id="tree-container" class="pr-2 pt-1">
-                <!-- Dynamic Tree Rendered Here -->
-            </div>
+            <div id="tree-container" class="pr-2 pt-1"></div>
         </section>
     </main>
 
-    <!-- Password / Admin Modal -->
+    <!-- Auth Modal -->
     <div id="auth-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
         <div class="modal-box bg-white rounded-xl shadow-2xl max-w-sm w-full mx-4 p-5">
             <div class="text-center mb-4">
                 <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-2">
                     <i class="fa-solid fa-user-shield text-xl"></i>
                 </div>
-                <h3 id="auth-modal-title" class="font-bold text-base">إدارة صلاحيات التعديل</h3>
-                <p id="auth-modal-desc" class="text-xs opacity-70 mt-1">أدخل كلمة السر لتفعيل صلاحية الإدارة والتعديل</p>
+                <h3 id="auth-modal-title" class="font-bold text-base">إدارة الصلاحيات</h3>
+                <p id="auth-modal-desc" class="text-xs opacity-70 mt-1">أدخل كلمة السر</p>
             </div>
             <form onsubmit="handleAuthSubmit(event)">
-                <input type="password" id="auth-password-input" placeholder="أدخل كلمة السر..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-center mb-3">
+                <input type="password" id="auth-password-input" placeholder="كلمة السر..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg text-center mb-3">
                 <p id="auth-error" class="text-xs text-red-500 text-center mb-3 hidden">كلمة السر غير صحيحة!</p>
                 <div class="flex gap-2">
-                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs transition">تفعيل الإدارة</button>
-                    <button type="button" onclick="closeAuthModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 py-2 rounded-lg text-xs transition">إلغاء</button>
+                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs">تفعيل</button>
+                    <button type="button" onclick="closeAuthModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 py-2 rounded-lg text-xs">إلغاء</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Add/Edit Member Modal -->
+    <!-- Member Modal -->
     <div id="member-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
         <div class="modal-box bg-white rounded-xl shadow-2xl max-w-lg w-full mx-4 overflow-hidden my-6">
             <div class="themed-header text-white px-5 py-3 flex justify-between items-center">
-                <h3 id="modal-title" class="font-bold text-sm">إضافة فرد جديد</h3>
+                <h3 id="modal-title" class="font-bold text-sm">إضافة فرد</h3>
                 <button onclick="closeMemberModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="member-form" onsubmit="saveMember(event)" class="p-5 text-xs space-y-3 max-h-[80vh] overflow-y-auto">
                 <input type="hidden" id="form-id">
-
                 <div>
-                    <label class="block font-bold mb-1">الاسم الكامل *</label>
-                    <input type="text" id="form-name" required placeholder="مثال: أحمد محمد" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                    <label class="block font-bold mb-1">الاسم *</label>
+                    <input type="text" id="form-name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg">
                 </div>
-
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-bold mb-1">الجنس *</label>
-                        <select id="form-gender" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <select id="form-gender" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
                             <option value="male">ذكر ♂</option>
                             <option value="female">أنثى ♀</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold mb-1">الأب / الوالد</label>
-                        <select id="form-parent" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <option value="">-- لا يوجد (جد أعلى) --</option>
-                        </select>
+                        <label class="block font-bold mb-1">الأب</label>
+                        <select id="form-parent" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block font-bold mb-1">الزوج / الزوجة</label>
-                        <input type="text" id="form-spouse" placeholder="مثال: بتول مصطفى" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <label class="block font-bold mb-1">الزوج/الزوجة</label>
+                        <input type="text" id="form-spouse" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
                     </div>
                     <div>
-                        <label class="block font-bold mb-1">محل السكن / الإقامة</label>
-                        <input type="text" id="form-residence" placeholder="مثال: الخرطوم / أم درمان" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <label class="block font-bold mb-1">السكن</label>
+                        <input type="text" id="form-residence" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
                     </div>
                 </div>
-
                 <div>
-                    <label class="block font-bold mb-1">ملاحظات / نبذة</label>
-                    <textarea id="form-notes" rows="2" placeholder="أي تفاصيل إضافية عن الفرد..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                    <label class="block font-bold mb-1">ملاحظات</label>
+                    <textarea id="form-notes" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
                 </div>
-
                 <div class="flex gap-2 pt-2">
-                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg transition">حفظ البيانات</button>
-                    <button type="button" onclick="closeMemberModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg transition">إلغاء</button>
+                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg">حفظ</button>
+                    <button type="button" onclick="closeMemberModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg">إلغاء</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Kinship Calculation Modal -->
+    <!-- Kinship Modal -->
     <div id="kinship-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
         <div class="modal-box bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
             <div class="bg-indigo-900 text-white px-5 py-3 flex justify-between items-center">
-                <h3 class="font-bold text-sm"><i class="fa-solid fa-people-arrows ml-1"></i> حساب صلة القرابة</h3>
+                <h3 class="font-bold text-sm"><i class="fa-solid fa-people-arrows ml-1"></i> حساب القرابة</h3>
                 <button onclick="closeKinshipModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="p-5 text-xs space-y-4">
                 <div>
                     <label class="block font-bold mb-1">الشخص الأول</label>
-                    <select id="kin-person1" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <option value="">اختر الشخص الأول...</option>
-                    </select>
+                    <select id="kin-person1" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
                 </div>
                 <div>
                     <label class="block font-bold mb-1">الشخص الثاني</label>
-                    <select id="kin-person2" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <option value="">اختر الشخص الثاني...</option>
-                    </select>
+                    <select id="kin-person2" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
                 </div>
-
-                <button onclick="calculateKinship()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition">حساب القرابة</button>
-
+                <button onclick="calculateKinship()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg">حساب</button>
                 <div id="kinship-result" class="hidden p-3 bg-indigo-50 text-slate-800 border border-indigo-200 rounded-lg space-y-2">
                     <p class="font-bold text-indigo-900 text-sm border-b border-indigo-200 pb-1" id="kin-title"></p>
                     <p id="kin-detail" class="text-slate-700 leading-relaxed"></p>
-                    <p id="kin-path" class="text-[11px] text-slate-500 font-mono text-right"></p>
+                    <p id="kin-path" class="text-[11px] text-slate-500 font-mono"></p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Member Details View Modal -->
+    <!-- Details Modal -->
     <div id="details-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
         <div class="modal-box bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
             <div class="themed-header text-white p-4 flex justify-between items-start">
@@ -390,315 +312,246 @@
             </div>
             <div class="p-4 text-xs space-y-3">
                 <div class="grid grid-cols-2 gap-2 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <div>
-                        <span class="opacity-60 block">الأب:</span>
-                        <span id="view-parent" class="font-bold"></span>
-                    </div>
-                    <div>
-                        <span class="opacity-60 block">الزوج / الزوجة:</span>
-                        <span id="view-spouse" class="font-bold"></span>
-                    </div>
-                    <div class="col-span-2">
-                        <span class="opacity-60 block">محل السكن / الإقامة:</span>
-                        <span id="view-residence" class="font-bold"></span>
-                    </div>
+                    <div><span class="opacity-60 block">الأب:</span><span id="view-parent" class="font-bold"></span></div>
+                    <div><span class="opacity-60 block">الزوج/الزوجة:</span><span id="view-spouse" class="font-bold"></span></div>
+                    <div class="col-span-2"><span class="opacity-60 block">السكن:</span><span id="view-residence" class="font-bold"></span></div>
                 </div>
-
                 <div id="view-notes-box" class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-slate-800">
                     <span class="text-amber-800 font-bold block mb-0.5"><i class="fa-solid fa-sticky-note ml-1"></i> ملاحظات:</span>
                     <p id="view-notes"></p>
                 </div>
-
                 <div>
                     <span class="font-bold block mb-1">الأبناء المباشرون:</span>
                     <div id="view-children-list" class="flex flex-wrap gap-1"></div>
                 </div>
-
                 <div class="flex gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
-                    <button id="btn-edit-member" onclick="checkAuthAndRun(editCurrentMember)" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-1.5 rounded-lg transition"><i class="fa-solid fa-pen"></i> تعديل</button>
-                    <button id="btn-add-child" onclick="checkAuthAndRun(addChildToCurrent)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 rounded-lg transition"><i class="fa-solid fa-child"></i> إضافة ابن</button>
-                    <button id="btn-delete-member" onclick="checkAuthAndRun(deleteCurrentMember)" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded-lg transition"><i class="fa-solid fa-trash"></i></button>
+                    <button id="btn-edit-member" onclick="checkAuthAndRun(editCurrentMember)" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-1.5 rounded-lg"><i class="fa-solid fa-pen"></i> تعديل</button>
+                    <button id="btn-add-child" onclick="checkAuthAndRun(addChildToCurrent)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 rounded-lg"><i class="fa-solid fa-child"></i> إضافة ابن</button>
+                    <button id="btn-delete-member" onclick="checkAuthAndRun(deleteCurrentMember)" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded-lg"><i class="fa-solid fa-trash"></i></button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Application JavaScript Logic -->
     <script>
         const DEFAULT_FAMILY = [
-            { id: "root", name: "موسى محمد الفكي سعد", gender: "male", parentId: null, spouse: "", residence: "", notes: "مؤسس العائلة / الجد الأعلى" },
-
-            // الأبناء المباشرون للجد موسى (الجيل الأول)
-            { id: "sitna", name: "ستنا موسى", gender: "female", parentId: "root", spouse: "محمد ود سعد", residence: "", notes: "" },
-            { id: "riya", name: "ريا موسى", gender: "female", parentId: "root", spouse: "حسن ود سعد", residence: "", notes: "" },
-            { id: "amna", name: "آمنة موسى", gender: "female", parentId: "root", spouse: "أحمد ود علي", residence: "", notes: "" },
-            { id: "zeinab", name: "زينب موسى", gender: "female", parentId: "root", spouse: "مختار ود عمر ود علي ود أحمد", residence: "", notes: "" },
-            { id: "noor", name: "نور الدائم موسى", gender: "male", parentId: "root", spouse: "بتول مصطفى إبراهيم (بت رقية ود سعد)", residence: "", notes: "" },
-            { id: "mohamed", name: "محمد موسى", gender: "male", parentId: "root", spouse: "الجاز / نعيمة بت الفكي عبد الله / بتول العبيد", residence: "", notes: "تزوج ثلاث نساء" },
-            { id: "tayyeb", name: "الطيب موسى", gender: "male", parentId: "root", spouse: "حليمة بت حسن (لم ينجب) / خلود الطيب", residence: "", notes: "" },
-            { id: "saad", name: "سعد موسى", gender: "male", parentId: "root", spouse: "بتول بت علي / أم جحرة بخيتة", residence: "", notes: "" },
-
-            // أبناء ستنا
-            { id: "sitna_ahmed", name: "أحمد محمد ود سعد", gender: "male", parentId: "sitna", spouse: "", residence: "", notes: "" },
-            { id: "sitna_omer", name: "عمر محمد ود سعد", gender: "male", parentId: "sitna", spouse: "", residence: "", notes: "" },
-            { id: "sitna_zeinab", name: "زينب محمد ود سعد", gender: "female", parentId: "sitna", spouse: "", residence: "", notes: "" },
-
-            // أبناء ريا
-            { id: "riya_roqaya", name: "رقية حسن ود سعد", gender: "female", parentId: "riya", spouse: "مصطفى إبراهيم", residence: "", notes: "" },
-            { id: "riya_saad", name: "سعد حسن ود سعد", gender: "male", parentId: "riya", spouse: "", residence: "", notes: "" },
-            { id: "riya_musa", name: "موسى حسن ود سعد", gender: "male", parentId: "riya", spouse: "", residence: "", notes: "" },
-            { id: "riya_mohamed", name: "محمد حسن ود سعد", gender: "male", parentId: "riya", spouse: "", residence: "", notes: "" },
-            { id: "riya_hasab", name: "حسب الرسول حسن ود سعد", gender: "male", parentId: "riya", spouse: "", residence: "", notes: "" },
-
-            // أبناء آمنة
-            { id: "amna_aisha", name: "عائشة أحمد ود علي", gender: "female", parentId: "amna", spouse: "", residence: "", notes: "" },
-
-            // أبناء زينب
-            { id: "zeinab_omer", name: "عمر (الخزين) مختار", gender: "male", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-            { id: "zeinab_mustafa", name: "مصطفى مختار", gender: "male", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-            { id: "zeinab_ali", name: "علي مختار", gender: "male", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-            { id: "zeinab_tayyeb", name: "الطيب مختار", gender: "male", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-            { id: "zeinab_siddiq", name: "الصديق مختار", gender: "male", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-            { id: "zeinab_ameen", name: "الأمين مختار", gender: "male", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-            { id: "zeinab_amna", name: "آمنة مختار", gender: "female", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-            { id: "zeinab_riya", name: "ريا مختار", gender: "female", parentId: "zeinab", spouse: "", residence: "", notes: "" },
-
-            // أبناء نور الدائم
-            { id: "noor_othman", name: "عثمان نور الدائم", gender: "male", parentId: "noor", spouse: "", residence: "", notes: "" },
-            { id: "noor_musa", name: "موسى نور الدائم", gender: "male", parentId: "noor", spouse: "", residence: "", notes: "" },
-            { id: "noor_zubaida", name: "زبيدة نور الدائم", gender: "female", parentId: "noor", spouse: "", residence: "", notes: "" },
-            { id: "noor_sirr", name: "سر الختم نور الدائم", gender: "male", parentId: "noor", spouse: "", residence: "", notes: "" },
-            { id: "noor_hassan", name: "حسن نور الدائم", gender: "male", parentId: "noor", spouse: "", residence: "", notes: "" },
-            { id: "noor_moawiya", name: "معاوية نور الدائم", gender: "male", parentId: "noor", spouse: "", residence: "", notes: "" },
-            { id: "noor_shaikh", name: "الشيخ إدريس نور الدائم", gender: "male", parentId: "noor", spouse: "", residence: "", notes: "" },
-            { id: "noor_badr", name: "بدر نور الدائم", gender: "male", parentId: "noor", spouse: "", residence: "", notes: "" },
-
-            // أبناء عثمان نور الدائم
-            { id: "othman_hisham", name: "هشام عثمان", gender: "male", parentId: "noor_othman", spouse: "", residence: "", notes: "" },
-            { id: "othman_hassan", name: "حسن عثمان", gender: "male", parentId: "noor_othman", spouse: "", residence: "", notes: "" },
-            { id: "othman_rehab", name: "رحاب عثمان", gender: "female", parentId: "noor_othman", spouse: "", residence: "", notes: "" },
-            { id: "othman_mohamed", name: "محمد عثمان", gender: "male", parentId: "noor_othman", spouse: "", residence: "", notes: "" },
-
-            // أبناء موسى نور الدائم
-            { id: "mnoor_essam", name: "عصام موسى", gender: "male", parentId: "noor_musa", spouse: "", residence: "", notes: "" },
-            { id: "mnoor_fadia", name: "فادية موسى", gender: "female", parentId: "noor_musa", spouse: "", residence: "", notes: "" },
-            { id: "mnoor_saad", name: "سعد موسى", gender: "male", parentId: "noor_musa", spouse: "", residence: "", notes: "" },
-            { id: "mnoor_hasabu", name: "حسبو موسى", gender: "male", parentId: "noor_musa", spouse: "", residence: "", notes: "" },
-            { id: "mnoor_alnour", name: "النور موسى", gender: "male", parentId: "noor_musa", spouse: "", residence: "", notes: "" },
-            { id: "mnoor_mohamed", name: "محمد موسى", gender: "male", parentId: "noor_musa", spouse: "", residence: "", notes: "" },
-            { id: "mnoor_youssef", name: "يوسف موسى", gender: "male", parentId: "noor_musa", spouse: "", residence: "", notes: "" },
-
-            // أبناء معاوية نور الدائم
-            { id: "moa_hassan", name: "حسن معاوية", gender: "male", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-            { id: "moa_sabah", name: "صباح معاوية", gender: "female", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-            { id: "moa_ahmed", name: "أحمد معاوية", gender: "male", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-            { id: "moa_mohamed", name: "محمد معاوية", gender: "male", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-            { id: "moa_shaikh", name: "الشيخ معاوية", gender: "male", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-            { id: "moa_musa", name: "موسى معاوية", gender: "male", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-            { id: "moa_abbas", name: "عباس معاوية", gender: "male", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-            { id: "moa_amna", name: "آمنة معاوية", gender: "female", parentId: "noor_moawiya", spouse: "", residence: "", notes: "" },
-
-            // أبناء زبيدة نور الدائم
-            { id: "zub_sulaiman", name: "سليمان زبيدة", gender: "male", parentId: "noor_zubaida", spouse: "", residence: "", notes: "" },
-
-            // أبناء بدر نور الدائم
-            { id: "badr_baraa", name: "البراء بدر", gender: "male", parentId: "noor_badr", spouse: "", residence: "", notes: "" },
-            { id: "badr_anas", name: "أنس بدر", gender: "male", parentId: "noor_badr", spouse: "", residence: "", notes: "" },
-            { id: "badr_ibrahim", name: "إبراهيم بدر", gender: "male", parentId: "noor_badr", spouse: "", residence: "", notes: "" },
-            { id: "badr_owab", name: "أواب بدر", gender: "male", parentId: "noor_badr", spouse: "", residence: "", notes: "" },
-            { id: "badr_ubai", name: "أوبي بدر", gender: "male", parentId: "noor_badr", spouse: "", residence: "", notes: "" },
-
-            // أبناء حسن نور الدائم
-            { id: "hassan_falah", name: "فلاح حسن", gender: "male", parentId: "noor_hassan", spouse: "", residence: "", notes: "" },
-            { id: "hassan_omer", name: "عمر حسن", gender: "male", parentId: "noor_hassan", spouse: "", residence: "", notes: "" },
-            { id: "hassan_mohamed", name: "محمد حسن", gender: "male", parentId: "noor_hassan", spouse: "", residence: "", notes: "" },
-            { id: "hassan_anfal", name: "أنفال حسن", gender: "female", parentId: "noor_hassan", spouse: "", residence: "", notes: "" },
-            { id: "hassan_khadija", name: "خديجة حسن", gender: "female", parentId: "noor_hassan", spouse: "", residence: "", notes: "" },
-
-            // أبناء محمد موسى
-            { id: "moh_elsayyid", name: "السيد محمد موسى", gender: "male", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة الجاز" },
-            { id: "moh_zeinab", name: "زينب محمد موسى", gender: "female", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة الجاز" },
-            { id: "moh_musa", name: "موسى محمد موسى", gender: "male", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة الجاز" },
-            { id: "moh_fatima", name: "فاطمة محمد موسى", gender: "female", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة الجاز" },
-            { id: "moh_tayyeb", name: "الطيب محمد موسى", gender: "male", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة الجاز" },
-            { id: "moh_mustafa", name: "مصطفى محمد موسى", gender: "male", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة الجاز / بتول العبيد" },
-            { id: "moh_saad", name: "سعد محمد موسى", gender: "male", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة نعيمة بت الفكي عبد الله" },
-            { id: "moh_hassan", name: "حسن محمد موسى", gender: "male", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة بتول العبيد" },
-            { id: "moh_omer", name: "عمر محمد موسى", gender: "male", parentId: "mohamed", spouse: "", residence: "", notes: "من الزوجة بتول العبيد" },
-
-            // أبناء السيد محمد موسى
-            { id: "sayyid_mustafa", name: "مصطفى السيد", gender: "male", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_mohamed", name: "محمد السيد", gender: "male", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_tayyeb", name: "الطيب السيد", gender: "male", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_omer", name: "عمر السيد", gender: "male", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_waddah", name: "وضاح السيد", gender: "male", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_bakri", name: "بكري السيد", gender: "male", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_wafaa", name: "وفاء السيد", gender: "female", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_zeinab", name: "زينب السيد", gender: "female", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_safaa", name: "صفاء السيد", gender: "female", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-            { id: "sayyid_riya", name: "ريا السيد", gender: "female", parentId: "moh_elsayyid", spouse: "", residence: "", notes: "" },
-
-            // أبناء موسى محمد موسى
-            { id: "musa_m_mohamed", name: "محمد موسى", gender: "male", parentId: "moh_musa", spouse: "", residence: "", notes: "" },
-            { id: "musa_m_moumen", name: "مؤمن موسى", gender: "male", parentId: "moh_musa", spouse: "", residence: "", notes: "" },
-            { id: "musa_m_hassan", name: "حسن موسى", gender: "male", parentId: "moh_musa", spouse: "", residence: "", notes: "" },
-            { id: "musa_m_shimaa", name: "شيماء موسى", gender: "female", parentId: "moh_musa", spouse: "", residence: "", notes: "" },
-            { id: "musa_m_malaz", name: "ملاز موسى", gender: "female", parentId: "moh_musa", spouse: "", residence: "", notes: "" },
-            { id: "musa_m_eithar", name: "إيثار موسى", gender: "female", parentId: "moh_musa", spouse: "", residence: "", notes: "" },
-            { id: "musa_m_asrar", name: "أسرار موسى", gender: "female", parentId: "moh_musa", spouse: "", residence: "", notes: "" },
-
-            // أبناء الطيب محمد موسى
-            { id: "tayyeb_m_khalifa", name: "خليفة الطيب", gender: "male", parentId: "moh_tayyeb", spouse: "", residence: "", notes: "" },
-            { id: "tayyeb_m_mosaab", name: "مصعب الطيب", gender: "male", parentId: "moh_tayyeb", spouse: "", residence: "", notes: "" },
-            { id: "tayyeb_m_amna", name: "آمنة الطيب", gender: "female", parentId: "moh_tayyeb", spouse: "", residence: "", notes: "" },
-
-            // أبناء مصطفى محمد موسى
-            { id: "mustafa_m_tawfiq", name: "توفيق مصطفى", gender: "male", parentId: "moh_mustafa", spouse: "", residence: "", notes: "" },
-            { id: "mustafa_m_mohamed", name: "محمد مصطفى", gender: "male", parentId: "moh_mustafa", spouse: "", residence: "", notes: "" },
-            { id: "mustafa_m_ahmed", name: "أحمد مصطفى", gender: "male", parentId: "moh_mustafa", spouse: "", residence: "", notes: "" },
-            { id: "mustafa_m_tayyeb", name: "الطيب مصطفى", gender: "male", parentId: "moh_mustafa", spouse: "", residence: "", notes: "" },
-            { id: "mustafa_m_khaled", name: "خالد مصطفى", gender: "male", parentId: "moh_mustafa", spouse: "", residence: "", notes: "" },
-            { id: "mustafa_m_walaa", name: "ولاء مصطفى", gender: "female", parentId: "moh_mustafa", spouse: "", residence: "", notes: "" },
-            { id: "mustafa_m_eelaf", name: "إيلاف مصطفى", gender: "female", parentId: "moh_mustafa", spouse: "", residence: "", notes: "" },
-
-            // أبناء الطيب موسى
-            { id: "tayyeb_omer", name: "عمر الطيب", gender: "male", parentId: "tayyeb", spouse: "", residence: "", notes: "من الزوجة خلود" },
-            { id: "tayyeb_saad", name: "سعد الطيب", gender: "male", parentId: "tayyeb", spouse: "", residence: "", notes: "من الزوجة خلود" },
-            { id: "tayyeb_khadija", name: "خديجة الطيب", gender: "female", parentId: "tayyeb", spouse: "", residence: "", notes: "من الزوجة خلود" },
-            { id: "tayyeb_roqaya", name: "رقية الطيب", gender: "female", parentId: "tayyeb", spouse: "", residence: "", notes: "من الزوجة خلود" },
-            { id: "tayyeb_zeinab", name: "زينب الطيب", gender: "female", parentId: "tayyeb", spouse: "", residence: "", notes: "من الزوجة خلود" },
-
-            // أبناء سعد موسى
-            { id: "saad_riya", name: "ريا سعد", gender: "female", parentId: "saad", spouse: "", residence: "", notes: "من الزوجة بتول بت علي" },
-            { id: "saad_tahira", name: "طاهرة سعد", gender: "female", parentId: "saad", spouse: "", residence: "", notes: "من الزوجة بتول بت علي" },
-            { id: "saad_musa", name: "موسى سعد", gender: "male", parentId: "saad", spouse: "", residence: "", notes: "من الزوجة أم جحرة بخيتة" },
-            { id: "saad_tayyeb", name: "الطيب سعد", gender: "male", parentId: "saad", spouse: "", residence: "", notes: "من الزوجة أم جحرة بخيتة" }
+            { id:"root", name:"موسى محمد الفكي سعد", gender:"male", parentId:null, spouse:"", residence:"", notes:"مؤسس العائلة" },
+            { id:"sitna", name:"ستنا موسى", gender:"female", parentId:"root", spouse:"محمد ود سعد", residence:"", notes:"" },
+            { id:"riya", name:"ريا موسى", gender:"female", parentId:"root", spouse:"حسن ود سعد", residence:"", notes:"" },
+            { id:"amna", name:"آمنة موسى", gender:"female", parentId:"root", spouse:"أحمد ود علي", residence:"", notes:"" },
+            { id:"zeinab", name:"زينب موسى", gender:"female", parentId:"root", spouse:"مختار ود عمر", residence:"", notes:"" },
+            { id:"noor", name:"نور الدائم موسى", gender:"male", parentId:"root", spouse:"بتول مصطفى إبراهيم", residence:"", notes:"" },
+            { id:"mohamed", name:"محمد موسى", gender:"male", parentId:"root", spouse:"الجاز / نعيمة / بتول العبيد", residence:"", notes:"تزوج ثلاث نساء" },
+            { id:"tayyeb", name:"الطيب موسى", gender:"male", parentId:"root", spouse:"حليمة / خلود", residence:"", notes:"" },
+            { id:"saad", name:"سعد موسى", gender:"male", parentId:"root", spouse:"بتول / بخيتة", residence:"", notes:"" },
+            { id:"sitna_ahmed", name:"أحمد محمد ود سعد", gender:"male", parentId:"sitna", spouse:"", residence:"", notes:"" },
+            { id:"sitna_omer", name:"عمر محمد ود سعد", gender:"male", parentId:"sitna", spouse:"", residence:"", notes:"" },
+            { id:"sitna_zeinab", name:"زينب محمد ود سعد", gender:"female", parentId:"sitna", spouse:"", residence:"", notes:"" },
+            { id:"riya_roqaya", name:"رقية حسن ود سعد", gender:"female", parentId:"riya", spouse:"مصطفى إبراهيم", residence:"", notes:"" },
+            { id:"riya_saad", name:"سعد حسن ود سعد", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"riya_musa", name:"موسى حسن ود سعد", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"riya_mohamed", name:"محمد حسن ود سعد", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"riya_hasab", name:"حسب الرسول حسن", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"amna_aisha", name:"عائشة أحمد ود علي", gender:"female", parentId:"amna", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_omer", name:"عمر مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_mustafa", name:"مصطفى مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_ali", name:"علي مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_tayyeb", name:"الطيب مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_siddiq", name:"الصديق مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_ameen", name:"الأمين مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_amna", name:"آمنة مختار", gender:"female", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_riya", name:"ريا مختار", gender:"female", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"noor_othman", name:"عثمان نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_musa", name:"موسى نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_zubaida", name:"زبيدة نور الدائم", gender:"female", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_sirr", name:"سر الختم نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_hassan", name:"حسن نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_moawiya", name:"معاوية نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_shaikh", name:"الشيخ إدريس نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_badr", name:"بدر نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"othman_hisham", name:"هشام عثمان", gender:"male", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"othman_hassan", name:"حسن عثمان", gender:"male", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"othman_rehab", name:"رحاب عثمان", gender:"female", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"othman_mohamed", name:"محمد عثمان", gender:"male", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_essam", name:"عصام موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_fadia", name:"فادية موسى", gender:"female", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_saad", name:"سعد موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_hasabu", name:"حسبو موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_alnour", name:"النور موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_mohamed", name:"محمد موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_youssef", name:"يوسف موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"moa_hassan", name:"حسن معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_sabah", name:"صباح معاوية", gender:"female", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_ahmed", name:"أحمد معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_mohamed", name:"محمد معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_shaikh", name:"الشيخ معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_musa", name:"موسى معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_abbas", name:"عباس معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_amna", name:"آمنة معاوية", gender:"female", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"zub_sulaiman", name:"سليمان زبيدة", gender:"male", parentId:"noor_zubaida", spouse:"", residence:"", notes:"" },
+            { id:"badr_baraa", name:"البراء بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_anas", name:"أنس بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_ibrahim", name:"إبراهيم بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_owab", name:"أواب بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_ubai", name:"أوبي بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"hassan_falah", name:"فلاح حسن", gender:"male", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_omer", name:"عمر حسن", gender:"male", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_mohamed", name:"محمد حسن", gender:"male", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_anfal", name:"أنفال حسن", gender:"female", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_khadija", name:"خديجة حسن", gender:"female", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"moh_elsayyid", name:"السيد محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_zeinab", name:"زينب محمد موسى", gender:"female", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_musa", name:"موسى محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_fatima", name:"فاطمة محمد موسى", gender:"female", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_tayyeb", name:"الطيب محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_mustafa", name:"مصطفى محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_saad", name:"سعد محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_hassan", name:"حسن محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_omer", name:"عمر محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_mustafa", name:"مصطفى السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_mohamed", name:"محمد السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_tayyeb", name:"الطيب السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_omer", name:"عمر السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_waddah", name:"وضاح السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_bakri", name:"بكري السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_wafaa", name:"وفاء السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_zeinab", name:"زينب السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_safaa", name:"صفاء السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_riya", name:"ريا السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_mohamed", name:"محمد موسى", gender:"male", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_moumen", name:"مؤمن موسى", gender:"male", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_hassan", name:"حسن موسى", gender:"male", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_shimaa", name:"شيماء موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_malaz", name:"ملاز موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_eithar", name:"إيثار موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_asrar", name:"أسرار موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_m_khalifa", name:"خليفة الطيب", gender:"male", parentId:"moh_tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_m_mosaab", name:"مصعب الطيب", gender:"male", parentId:"moh_tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_m_amna", name:"آمنة الطيب", gender:"female", parentId:"moh_tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_tawfiq", name:"توفيق مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_mohamed", name:"محمد مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_ahmed", name:"أحمد مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_tayyeb", name:"الطيب مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_khaled", name:"خالد مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_walaa", name:"ولاء مصطفى", gender:"female", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_eelaf", name:"إيلاف مصطفى", gender:"female", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_omer", name:"عمر الطيب", gender:"male", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_saad", name:"سعد الطيب", gender:"male", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_khadija", name:"خديجة الطيب", gender:"female", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_roqaya", name:"رقية الطيب", gender:"female", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_zeinab", name:"زينب الطيب", gender:"female", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"saad_riya", name:"ريا سعد", gender:"female", parentId:"saad", spouse:"", residence:"", notes:"" },
+            { id:"saad_tahira", name:"طاهرة سعد", gender:"female", parentId:"saad", spouse:"", residence:"", notes:"" },
+            { id:"saad_musa", name:"موسى سعد", gender:"male", parentId:"saad", spouse:"", residence:"", notes:"" },
+            { id:"saad_tayyeb", name:"الطيب سعد", gender:"male", parentId:"saad", spouse:"", residence:"", notes:"" }
         ];
 
-        const AUTH_PASS = "alaliven";
+        const AUTH_PASS_HASH_FALLBACK = "alaliven";
+        const AUTH_PASS_HASH = null;
         const STORAGE_KEY = "family_tree_musa_data";
         const THEME_KEY = "family_tree_theme";
         const SYNC_SIGNAL_KEY = "family_tree_apk_bg_sync";
         const CHANNEL_NAME = "family_tree_apk_sync_channel";
 
-        let isAuthenticated = false;
-        let pendingAction = null;
-        let syncChannel = null;
-
-        let familyMembers = [];
-        let collapsedIds = new Set();
-        let selectedMemberId = null;
+        let isAuthenticated = false, pendingAction = null, syncChannel = null;
+        let familyMembers = [], collapsedIds = new Set(), selectedMemberId = null;
+        let childrenMap = new Map(), rootMap = new Map();
+        let searchTimer = null;
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadTheme();
-            loadFamilyData();
-            renderTree();
-            updateStats();
-            updateAdminButtonState();
-            initSilentBackgroundSync();
+            loadTheme(); loadFamilyData(); rebuildMaps();
+            renderFirstGenerationHome(); renderTree(); updateStats();
+            updateAdminButtonState(); initSilentBackgroundSync();
         });
 
-        // Preserve exact scroll position when expanding/collapsing branches
-        function preserveScrollAndRender(renderFn) {
+        async function sha256(str) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function rebuildMaps() {
+            childrenMap.clear(); rootMap.clear();
+            familyMembers.forEach(m => {
+                rootMap.set(m.id, m);
+                if (m.parentId) {
+                    if (!childrenMap.has(m.parentId)) childrenMap.set(m.parentId, []);
+                    childrenMap.get(m.parentId).push(m);
+                }
+            });
+        }
+        function getChildren(id) { return childrenMap.get(id) || []; }
+        function getMember(id) { return rootMap.get(id); }
+
+        function preserveScrollAndRender(renderFn, anchorId = null) {
             const treeSection = document.getElementById('full-tree-section');
-            const winX = window.scrollX;
-            const winY = window.scrollY;
             const secLeft = treeSection ? treeSection.scrollLeft : 0;
-
+            let anchorEl = anchorId ? document.getElementById(`node-${anchorId}`) : null;
+            let anchorOffset = anchorEl ? anchorEl.getBoundingClientRect().top : null;
             renderFn();
-
             requestAnimationFrame(() => {
-                if (treeSection) {
-                    treeSection.scrollLeft = secLeft;
-                }
-                window.scrollTo({ left: winX, top: winY, behavior: 'instant' });
-            });
-        }
-
-        function getGenerationLevel(member) {
-            let level = 0;
-            let curr = member;
-            const visited = new Set();
-            while (curr && curr.parentId && !visited.has(curr.id)) {
-                visited.add(curr.id);
-                level += 1;
-                curr = familyMembers.find(p => p.id === curr.parentId);
-            }
-            return level;
-        }
-
-        function getGenStyleClass(level) {
-            const idx = Math.min(level, 5);
-            return `gen-style-${idx}`;
-        }
-
-        function getGenChipClass(level) {
-            const idx = Math.min(level, 5);
-            return `gen-chip-${idx}`;
-        }
-
-        // Silent Background Sync for APK & WebView sessions
-        function initSilentBackgroundSync() {
-            if ('BroadcastChannel' in window) {
-                syncChannel = new BroadcastChannel(CHANNEL_NAME);
-                syncChannel.onmessage = (event) => {
-                    if (event.data && event.data.type === 'FAMILY_UPDATED') {
-                        loadFamilyData();
-                        preserveScrollAndRender(renderTree);
-                        updateStats();
+                if (treeSection) treeSection.scrollLeft = secLeft;
+                if (anchorId && anchorOffset !== null) {
+                    const newEl = document.getElementById(`node-${anchorId}`);
+                    if (newEl) {
+                        const diff = newEl.getBoundingClientRect().top - anchorOffset;
+                        window.scrollBy({ top: diff, behavior: 'instant' });
                     }
-                };
-            }
+                }
+            });
+        }
 
+        function getGenStyleClass(level) { return `gen-style-${Math.min(level, 5)}`; }
+        function getGenChipClass(level) { return `gen-chip-${Math.min(level, 5)}`; }
+
+        function initSilentBackgroundSync() {
+            try {
+                if ('BroadcastChannel' in window) {
+                    syncChannel = new BroadcastChannel(CHANNEL_NAME);
+                    syncChannel.onmessage = (event) => {
+                        if (event.data && event.data.type === 'FAMILY_UPDATED') refreshAll();
+                    };
+                }
+            } catch (e) { console.warn('BroadcastChannel غير متاح:', e); }
             window.addEventListener('storage', (event) => {
-                if (event.key === STORAGE_KEY || event.key === SYNC_SIGNAL_KEY) {
-                    loadFamilyData();
-                    preserveScrollAndRender(renderTree);
-                    updateStats();
-                } else if (event.key === THEME_KEY && event.newValue) {
-                    applyTheme(event.newValue, false);
-                }
+                if (event.key === STORAGE_KEY || event.key === SYNC_SIGNAL_KEY) refreshAll();
+                else if (event.key === THEME_KEY && event.newValue) applyTheme(event.newValue, false);
             });
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAll(); });
+        }
 
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden) {
-                    loadFamilyData();
-                    preserveScrollAndRender(renderTree);
-                    updateStats();
-                }
-            });
+        function refreshAll() {
+            loadFamilyData(); rebuildMaps(); renderFirstGenerationHome();
+            preserveScrollAndRender(renderTree); updateStats();
         }
 
         function broadcastSilentSync() {
             const stamp = String(Date.now());
-            localStorage.setItem(SYNC_SIGNAL_KEY, stamp);
-            if (syncChannel) {
-                syncChannel.postMessage({ type: 'FAMILY_UPDATED', timestamp: stamp });
-            }
+            try {
+                localStorage.setItem(SYNC_SIGNAL_KEY, stamp);
+                if (syncChannel) syncChannel.postMessage({ type: 'FAMILY_UPDATED', timestamp: stamp });
+            } catch (e) { console.warn('Sync error:', e); }
         }
 
-        // Theme Logic
-        function loadTheme() {
-            const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-            applyTheme(savedTheme, false);
-        }
-
-        function changeTheme(themeName) {
-            applyTheme(themeName, true);
-        }
-
+        function loadTheme() { applyTheme(localStorage.getItem(THEME_KEY) || "light", false); }
+        function changeTheme(themeName) { applyTheme(themeName, true); }
         function applyTheme(themeName, persist) {
-            const validThemes = ["light", "dark", "emerald"];
-            const chosen = validThemes.includes(themeName) ? themeName : "light";
+            const valid = ["light", "dark", "emerald"];
+            const chosen = valid.includes(themeName) ? themeName : "light";
             document.body.setAttribute("data-theme", chosen);
             const selector = document.getElementById("theme-select");
             if (selector) selector.value = chosen;
-            if (persist) {
-                localStorage.setItem(THEME_KEY, chosen);
-            }
+            if (persist) localStorage.setItem(THEME_KEY, chosen);
         }
 
-        // Auth & Admin Button Logic
+        function showModal(id) {
+            document.getElementById(id).classList.remove('opacity-0', 'pointer-events-none');
+            document.body.classList.add('modal-active');
+        }
+        function hideModal(id) {
+            document.getElementById(id).classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('modal-active');
+        }
+
         function updateAdminButtonState() {
             const btn = document.getElementById('btn-admin-panel');
             const label = document.getElementById('admin-btn-text');
@@ -715,190 +568,193 @@
         }
 
         function checkAuthAndRun(callback) {
-            if (isAuthenticated) {
-                callback();
-            } else {
-                pendingAction = callback;
-                openAuthModal();
-            }
+            if (isAuthenticated) callback();
+            else { pendingAction = callback; openAuthModal(); }
         }
 
         function openAuthModal() {
             document.getElementById('auth-password-input').value = '';
             document.getElementById('auth-error').classList.add('hidden');
-            document.getElementById('auth-modal-title').textContent = isAuthenticated ? "وضع الإدارة مفعّل" : "إدارة صلاحيات التعديل";
+            document.getElementById('auth-modal-title').textContent = isAuthenticated ? "وضع الإدارة مفعّل" : "إدارة الصلاحيات";
             document.getElementById('auth-modal-desc').textContent = isAuthenticated
-                ? "تم التحقق مسبقاً من كلمة السر ويمكنك الإضافة والتعديل والحذف."
-                : "أدخل كلمة السر لتفعيل صلاحية الإدارة والتعديل";
-            const modal = document.getElementById('auth-modal');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            document.body.classList.add('modal-active');
+                ? "تم التحقق مسبقاً." : "أدخل كلمة السر";
+            showModal('auth-modal');
             setTimeout(() => document.getElementById('auth-password-input').focus(), 100);
         }
+        function closeAuthModal() { hideModal('auth-modal'); pendingAction = null; }
 
-        function closeAuthModal() {
-            const modal = document.getElementById('auth-modal');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            document.body.classList.remove('modal-active');
-            pendingAction = null;
-        }
-
-        function handleAuthSubmit(e) {
+        async function handleAuthSubmit(e) {
             e.preventDefault();
             const pass = document.getElementById('auth-password-input').value;
-            if (pass === AUTH_PASS) {
-                isAuthenticated = true;
-                updateAdminButtonState();
-                closeAuthModal();
-                if (pendingAction) {
-                    const action = pendingAction;
-                    pendingAction = null;
-                    action();
-                }
-            } else {
-                document.getElementById('auth-error').classList.remove('hidden');
-            }
+            let ok = false;
+            if (AUTH_PASS_HASH) {
+                try { ok = (await sha256(pass)) === AUTH_PASS_HASH; }
+                catch (err) { ok = (pass === AUTH_PASS_HASH_FALLBACK); }
+            } else { ok = (pass === AUTH_PASS_HASH_FALLBACK); }
+            if (ok) {
+                isAuthenticated = true; updateAdminButtonState(); closeAuthModal();
+                if (pendingAction) { const a = pendingAction; pendingAction = null; a(); }
+            } else { document.getElementById('auth-error').classList.remove('hidden'); }
         }
 
-        // Data Storage Logic
         function loadFamilyData() {
             const stored = localStorage.getItem(STORAGE_KEY);
             if (stored) {
                 try {
-                    familyMembers = JSON.parse(stored);
-                } catch (e) {
-                    familyMembers = [...DEFAULT_FAMILY];
-                }
+                    const parsed = JSON.parse(stored);
+                    familyMembers = Array.isArray(parsed) ? parsed : [...DEFAULT_FAMILY];
+                } catch (e) { familyMembers = [...DEFAULT_FAMILY]; }
             } else {
                 familyMembers = [...DEFAULT_FAMILY];
                 saveDataToStorage(false);
             }
         }
 
-        function saveDataToStorage(notifyBackground = true) {
+        function saveDataToStorage(notify = true) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(familyMembers));
-            updateStats();
-            if (notifyBackground) {
-                broadcastSilentSync();
-            }
+            rebuildMaps(); updateStats();
+            if (notify) broadcastSilentSync();
         }
 
         function confirmResetData() {
-            if (confirm("هل أنت متأكد من إعادة الشجرة للشكل الأصلي المعتمد؟")) {
+            if (confirm("إعادة الشجرة للشكل الأصلي؟")) {
                 familyMembers = [...DEFAULT_FAMILY];
-                saveDataToStorage();
+                saveDataToStorage(); renderFirstGenerationHome();
                 preserveScrollAndRender(renderTree);
             }
         }
 
         function exportTree() {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(familyMembers, null, 2));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", "شجرة_عائلة_موسى_محمد_الفكي.json");
-            document.body.appendChild(dlAnchor);
-            dlAnchor.click();
-            dlAnchor.remove();
+            const a = document.createElement('a');
+            a.href = dataStr;
+            a.download = `شجرة_العائلة_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a); a.click(); a.remove();
         }
 
-        // Stats Render
+        function importTree(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!Array.isArray(data) || !data.every(m => m && m.id && m.name))
+                        throw new Error("بنية الملف غير صحيحة");
+                    if (!confirm(`سيتم استبدال ${familyMembers.length} فرداً بـ ${data.length} فرداً. متابعة؟`)) return;
+                    familyMembers = data;
+                    saveDataToStorage(true); renderFirstGenerationHome();
+                    preserveScrollAndRender(renderTree);
+                    alert("تم الاستيراد بنجاح!");
+                } catch (err) { alert("ملف JSON غير صالح: " + err.message); }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
         function updateStats() {
             document.getElementById('stat-total').textContent = familyMembers.length;
             document.getElementById('stat-males').textContent = familyMembers.filter(m => m.gender === 'male').length;
             document.getElementById('stat-females').textContent = familyMembers.filter(m => m.gender === 'female').length;
         }
 
-        // Tree Render (Vertical Hierarchy with per-generation color & stable scroll)
+        function renderFirstGenerationHome() {
+            const grid = document.getElementById('first-gen-grid');
+            const countBadge = document.getElementById('first-gen-count');
+            if (!grid || !countBadge) return;
+            const firstGen = familyMembers.filter(m => m.parentId === "root");
+            countBadge.textContent = `${firstGen.length} من الأبناء`;
+            grid.innerHTML = '';
+            firstGen.forEach((person, idx) => {
+                const isMale = person.gender === 'male';
+                const directChildren = getChildren(person.id);
+                const card = document.createElement('div');
+                card.className = `rounded-xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between gap-3 gen-style-1 ${isMale ? 'male-node' : 'female-node'}`;
+                const genderBadge = isMale
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold badge-male"><i class="fa-solid fa-mars"></i> ذكر</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold badge-female"><i class="fa-solid fa-venus"></i> أنثى</span>`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded gen-chip-1">الجيل الأول #${idx + 1}</span>
+                            ${genderBadge}
+                        </div>
+                        <h3 class="font-extrabold text-sm sm:text-base mb-1">${person.name}</h3>
+                        ${person.spouse ? `<p class="text-xs opacity-80"><i class="fa-solid fa-ring text-amber-500 ml-1"></i>${person.spouse}</p>` : `<p class="text-xs opacity-60">الجيل الأول المباشر</p>`}
+                    </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-black/10 text-xs">
+                        <span class="font-bold opacity-80"><i class="fa-solid fa-children text-emerald-700 ml-1"></i>${directChildren.length} أبناء</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="openDetailsModal('${person.id}')" class="bg-white/90 hover:bg-white text-slate-800 border border-slate-300 px-2.5 py-1 rounded-lg text-[11px] font-bold transition">التفاصيل</button>
+                            <button type="button" onclick="focusBranchInTree('${person.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold transition">الفرع</button>
+                        </div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function focusBranchInTree(memberId) {
+            let curr = getMember(memberId);
+            const visited = new Set();
+            while (curr && !visited.has(curr.id)) {
+                visited.add(curr.id);
+                collapsedIds.delete(curr.id);
+                if (curr.parentId) collapsedIds.delete(curr.parentId);
+                curr = getMember(curr.parentId);
+            }
+            document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
+            renderTree();
+            const targetEl = document.getElementById(`node-${memberId}`);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         function renderTree() {
             const container = document.getElementById('tree-container');
             container.innerHTML = '';
-
             const roots = familyMembers.filter(m => !m.parentId);
             if (roots.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 themed-card rounded-xl shadow-sm border">
-                        <i class="fa-solid fa-tree text-4xl text-slate-300 mb-2"></i>
-                        <p class="opacity-70 font-bold">لا يوجد أفراد في الشجرة حالياً</p>
-                        <button onclick="checkAuthAndRun(openAddModal)" class="mt-3 bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold">إضافة مؤسس العائلة</button>
-                    </div>`;
+                container.innerHTML = `<div class="text-center py-12 themed-card rounded-xl shadow-sm border"><i class="fa-solid fa-tree text-4xl text-slate-300 mb-2"></i><p class="opacity-70 font-bold">لا يوجد أفراد</p><button onclick="checkAuthAndRun(openAddModal)" class="mt-3 bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold">إضافة مؤسس</button></div>`;
                 return;
             }
-
             const treeWrapper = document.createElement('div');
             treeWrapper.className = "space-y-4";
-
-            roots.forEach(root => {
-                treeWrapper.appendChild(buildVerticalNode(root, 0));
-            });
-
+            roots.forEach(root => treeWrapper.appendChild(buildVerticalNode(root, 0)));
             container.appendChild(treeWrapper);
         }
 
         function buildVerticalNode(member, genLevel = 0) {
-            const children = familyMembers.filter(m => m.parentId === member.id);
+            const children = getChildren(member.id);
             const hasChildren = children.length > 0;
             const isCollapsed = collapsedIds.has(member.id);
             const isMale = member.gender === 'male';
-
             const wrapper = document.createElement('div');
             wrapper.id = `node-${member.id}`;
             wrapper.className = "tree-item relative";
-
             const card = document.createElement('div');
             card.className = `inline-flex items-center gap-2 p-2 px-3 rounded-lg border shadow-sm cursor-pointer transition hover:shadow-md ${getGenStyleClass(genLevel)}`;
             card.onclick = () => openDetailsModal(member.id);
-
             const genBadge = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${getGenChipClass(genLevel)}">ج${genLevel}</span>`;
-
             const genderTag = isMale
                 ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold badge-male"><i class="fa-solid fa-mars text-[10px]"></i> ذكر</span>`
                 : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold badge-female"><i class="fa-solid fa-venus text-[10px]"></i> أنثى</span>`;
-
-            const spouseBadge = member.spouse
-                ? `<span class="text-[10px] text-slate-800 bg-white/90 px-1.5 py-0.5 rounded border border-slate-200"><i class="fa-solid fa-ring text-amber-500 text-[9px] ml-0.5"></i>${member.spouse}</span>`
-                : '';
-
-            const residenceBadge = member.residence
-                ? `<span class="text-[10px] text-emerald-900 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200"><i class="fa-solid fa-location-dot text-[9px] ml-0.5"></i>${member.residence}</span>`
-                : '';
-
-            const childrenCountBadge = hasChildren
-                ? `<span class="text-[10px] font-bold bg-black/10 px-1.5 py-0.5 rounded">${children.length} أبناء</span>`
-                : '';
-
-            card.innerHTML = `
-                ${genBadge}
-                ${genderTag}
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-bold text-xs">${member.name}</span>
-                    ${childrenCountBadge}
-                    ${spouseBadge}
-                    ${residenceBadge}
-                </div>
-            `;
-
+            const spouseBadge = member.spouse ? `<span class="text-[10px] text-slate-800 bg-white/90 px-1.5 py-0.5 rounded border border-slate-200"><i class="fa-solid fa-ring text-amber-500 text-[9px] ml-0.5"></i>${member.spouse}</span>` : '';
+            const residenceBadge = member.residence ? `<span class="text-[10px] text-emerald-900 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200"><i class="fa-solid fa-location-dot text-[9px] ml-0.5"></i>${member.residence}</span>` : '';
+            const childrenCountBadge = hasChildren ? `<span class="text-[10px] font-bold bg-black/10 px-1.5 py-0.5 rounded">${children.length} أبناء</span>` : '';
+            card.innerHTML = `${genBadge}${genderTag}<div class="flex flex-wrap items-center gap-2"><span class="font-bold text-xs">${member.name}</span>${childrenCountBadge}${spouseBadge}${residenceBadge}</div>`;
             if (hasChildren) {
                 const toggleBtn = document.createElement('button');
                 toggleBtn.type = "button";
                 toggleBtn.className = "mr-1 w-5 h-5 flex items-center justify-center bg-white text-slate-700 border border-slate-300 rounded text-[10px] hover:bg-slate-100";
                 toggleBtn.innerHTML = isCollapsed ? '<i class="fa-solid fa-plus"></i>' : '<i class="fa-solid fa-minus"></i>';
-                toggleBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    toggleCollapse(member.id);
-                };
+                toggleBtn.onclick = (e) => { e.stopPropagation(); toggleCollapse(member.id); };
                 card.appendChild(toggleBtn);
             }
-
             wrapper.appendChild(card);
-
             if (hasChildren && !isCollapsed) {
                 const childrenContainer = document.createElement('div');
                 childrenContainer.className = "pr-6 pt-2 space-y-2 relative";
-
                 const vLine = document.createElement('div');
                 vLine.className = "tree-line-v";
                 childrenContainer.appendChild(vLine);
-
                 children.forEach((child, index) => {
                     const childNode = buildVerticalNode(child, genLevel + 1);
                     if (index === children.length - 1) {
@@ -908,80 +764,53 @@
                     }
                     childrenContainer.appendChild(childNode);
                 });
-
                 wrapper.appendChild(childrenContainer);
             }
-
             return wrapper;
         }
 
-        // Collapse / Expand directly under parent without moving screen position
         function toggleCollapse(id) {
-            if (collapsedIds.has(id)) {
-                collapsedIds.delete(id);
-            } else {
-                collapsedIds.add(id);
-            }
-            preserveScrollAndRender(renderTree);
+            if (collapsedIds.has(id)) collapsedIds.delete(id);
+            else collapsedIds.add(id);
+            preserveScrollAndRender(renderTree, id);
         }
 
         function toggleCollapseAll() {
             const btnText = document.getElementById('toggle-all-text');
-            if (collapsedIds.size > 0) {
-                collapsedIds.clear();
-                btnText.textContent = "طي الكل";
-            } else {
-                familyMembers.forEach(m => {
-                    if (familyMembers.some(c => c.parentId === m.id)) {
-                        collapsedIds.add(m.id);
-                    }
-                });
-                btnText.textContent = "بسط الكل";
-            }
+            const parents = familyMembers.filter(m => getChildren(m.id).length > 0);
+            const allCollapsed = parents.length > 0 && parents.every(p => collapsedIds.has(p.id));
+            if (allCollapsed) { collapsedIds.clear(); btnText.textContent = "طي الكل"; }
+            else { parents.forEach(p => collapsedIds.add(p.id)); btnText.textContent = "بسط الكل"; }
             preserveScrollAndRender(renderTree);
         }
 
-        // Member Form Operations
-        function populateParentDropdown(selectId, excludeId = null) {
+        function populatePersonDropdown(selectId, placeholder = "اختر الشخص...", excludeId = null) {
             const select = document.getElementById(selectId);
-            select.innerHTML = selectId === 'form-parent' ? '<option value="">-- لا يوجد (جد أعلى) --</option>' : '<option value="">اختر الشخص...</option>';
-
-            familyMembers.forEach(m => {
-                if (m.id !== excludeId) {
-                    const opt = document.createElement('option');
-                    opt.value = m.id;
-                    const gLabel = m.gender === 'male' ? 'ذكر' : 'أنثى';
-                    opt.textContent = `${m.name} [${gLabel}]` + (m.residence ? ` (${m.residence})` : '');
-                    select.appendChild(opt);
-                }
+            select.innerHTML = `<option value="">${placeholder}</option>`;
+            familyMembers.filter(m => m.id !== excludeId).forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = `${m.name} [${m.gender === 'male' ? 'ذكر' : 'أنثى'}]` + (m.residence ? ` (${m.residence})` : '');
+                select.appendChild(opt);
             });
         }
 
         function openAddModal(defaultParentId = null) {
-            document.getElementById('modal-title').textContent = defaultParentId ? "إضافة ابن / ابنة" : "إضافة فرد جديد";
+            document.getElementById('modal-title').textContent = defaultParentId ? "إضافة ابن / ابنة" : "إضافة فرد";
             document.getElementById('form-id').value = "";
             document.getElementById('form-name').value = "";
             document.getElementById('form-gender').value = "male";
             document.getElementById('form-spouse').value = "";
             document.getElementById('form-residence').value = "";
             document.getElementById('form-notes').value = "";
-
-            populateParentDropdown('form-parent');
+            populatePersonDropdown('form-parent', '-- لا يوجد (جد أعلى) --');
             if (defaultParentId) {
                 document.getElementById('form-parent').value = defaultParentId;
                 collapsedIds.delete(defaultParentId);
             }
-
-            const modal = document.getElementById('member-modal');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            document.body.classList.add('modal-active');
+            showModal('member-modal');
         }
-
-        function closeMemberModal() {
-            const modal = document.getElementById('member-modal');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            document.body.classList.remove('modal-active');
-        }
+        function closeMemberModal() { hideModal('member-modal'); }
 
         function saveMember(e) {
             e.preventDefault();
@@ -992,102 +821,73 @@
             const spouse = document.getElementById('form-spouse').value.trim();
             const residence = document.getElementById('form-residence').value.trim();
             const notes = document.getElementById('form-notes').value.trim();
-
             if (!name) return;
-
             if (id) {
                 const index = familyMembers.findIndex(m => m.id === id);
-                if (index !== -1) {
-                    familyMembers[index] = { ...familyMembers[index], name, gender, parentId, spouse, residence, notes };
-                }
+                if (index !== -1) familyMembers[index] = { ...familyMembers[index], name, gender, parentId, spouse, residence, notes };
             } else {
                 const newId = "m_" + Date.now();
                 familyMembers.push({ id: newId, name, gender, parentId, spouse, residence, notes });
                 if (parentId) collapsedIds.delete(parentId);
             }
-
             saveDataToStorage(true);
-            closeMemberModal();
-            closeDetailsModal();
+            closeMemberModal(); closeDetailsModal();
+            renderFirstGenerationHome();
             preserveScrollAndRender(renderTree);
         }
 
-        // Details Modal Operations
         function openDetailsModal(id) {
             selectedMemberId = id;
-            const member = familyMembers.find(m => m.id === id);
+            const member = getMember(id);
             if (!member) return;
-
             document.getElementById('view-name').textContent = member.name;
-
-            const genderBadge = document.getElementById('view-gender-badge');
+            const gb = document.getElementById('view-gender-badge');
             if (member.gender === 'male') {
-                genderBadge.innerHTML = `<i class="fa-solid fa-mars"></i> ذكر`;
-                genderBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold badge-male";
+                gb.innerHTML = `<i class="fa-solid fa-mars"></i> ذكر`;
+                gb.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold badge-male";
             } else {
-                genderBadge.innerHTML = `<i class="fa-solid fa-venus"></i> أنثى`;
-                genderBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold badge-female";
+                gb.innerHTML = `<i class="fa-solid fa-venus"></i> أنثى`;
+                gb.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold badge-female";
             }
-
-            const parent = familyMembers.find(m => m.id === member.parentId);
-            document.getElementById('view-parent').textContent = parent ? parent.name : 'لا يوجد (مؤسس العائلة)';
+            const parent = getMember(member.parentId);
+            document.getElementById('view-parent').textContent = parent ? parent.name : 'مؤسس العائلة';
             document.getElementById('view-spouse').textContent = member.spouse || 'غير مسجل';
             document.getElementById('view-residence').textContent = member.residence || 'غير مسجل';
-
             const notesBox = document.getElementById('view-notes-box');
-            if (member.notes) {
-                notesBox.classList.remove('hidden');
-                document.getElementById('view-notes').textContent = member.notes;
-            } else {
-                notesBox.classList.add('hidden');
-            }
-
-            const children = familyMembers.filter(m => m.parentId === member.id);
-            const childrenContainer = document.getElementById('view-children-list');
-            childrenContainer.innerHTML = '';
-
+            if (member.notes) { notesBox.classList.remove('hidden'); document.getElementById('view-notes').textContent = member.notes; }
+            else notesBox.classList.add('hidden');
+            const children = getChildren(member.id);
+            const cc = document.getElementById('view-children-list');
+            cc.innerHTML = '';
             if (children.length > 0) {
                 children.forEach(c => {
                     const btn = document.createElement('button');
-                    const gSign = c.gender === 'male' ? '♂' : '♀';
                     btn.className = "text-[11px] bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded px-2 py-0.5 text-slate-800 transition";
-                    btn.textContent = `${c.name} (${gSign})`;
+                    btn.textContent = `${c.name} (${c.gender === 'male' ? '♂' : '♀'})`;
                     btn.onclick = () => openDetailsModal(c.id);
-                    childrenContainer.appendChild(btn);
+                    cc.appendChild(btn);
                 });
             } else {
-                childrenContainer.innerHTML = '<span class="opacity-60 text-[11px]">لا يوجد أبناء مسجلين</span>';
+                cc.innerHTML = '<span class="opacity-60 text-[11px]">لا يوجد أبناء</span>';
             }
-
-            const modal = document.getElementById('details-modal');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            document.body.classList.add('modal-active');
+            showModal('details-modal');
         }
-
-        function closeDetailsModal() {
-            const modal = document.getElementById('details-modal');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            document.body.classList.remove('modal-active');
-        }
+        function closeDetailsModal() { hideModal('details-modal'); }
 
         function editCurrentMember() {
             if (!selectedMemberId) return;
-            const member = familyMembers.find(m => m.id === selectedMemberId);
+            const member = getMember(selectedMemberId);
             if (!member) return;
-
-            document.getElementById('modal-title').textContent = "تعديل بيانات الفرد";
+            document.getElementById('modal-title').textContent = "تعديل";
             document.getElementById('form-id').value = member.id;
             document.getElementById('form-name').value = member.name;
             document.getElementById('form-gender').value = member.gender;
             document.getElementById('form-spouse').value = member.spouse || "";
             document.getElementById('form-residence').value = member.residence || "";
             document.getElementById('form-notes').value = member.notes || "";
-
-            populateParentDropdown('form-parent', member.id);
+            populatePersonDropdown('form-parent', '-- لا يوجد (جد أعلى) --', member.id);
             document.getElementById('form-parent').value = member.parentId || "";
-
-            const modal = document.getElementById('member-modal');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
+            showModal('member-modal');
         }
 
         function addChildToCurrent() {
@@ -1097,45 +897,34 @@
 
         function deleteCurrentMember() {
             if (!selectedMemberId) return;
-            const member = familyMembers.find(m => m.id === selectedMemberId);
+            const member = getMember(selectedMemberId);
             if (!member) return;
-
-            const hasChildren = familyMembers.some(m => m.parentId === member.id);
-            if (hasChildren) {
-                alert("لا يمكن حذف هذا الفرد لأنه يملك أبناء مسجلين تحت اسمه! يرجى نقل الأبناء أولاً أو حذفهم.");
-                return;
+            if (member.id === 'root' || !member.parentId) {
+                alert("لا يمكن حذف مؤسس العائلة!"); return;
             }
-
-            if (confirm(`هل أنت متأكد من حذف (${member.name}) نهائياً؟`)) {
+            if (getChildren(member.id).length > 0) {
+                alert("لا يمكن الحذف، لديه أبناء!"); return;
+            }
+            if (confirm(`حذف (${member.name}) نهائياً؟`)) {
                 familyMembers = familyMembers.filter(m => m.id !== selectedMemberId);
-                saveDataToStorage(true);
-                closeDetailsModal();
+                saveDataToStorage(true); closeDetailsModal();
+                renderFirstGenerationHome();
                 preserveScrollAndRender(renderTree);
             }
         }
 
-        // Kinship Calculation Operations
         function openKinshipModal() {
-            populateParentDropdown('kin-person1');
-            populateParentDropdown('kin-person2');
+            populatePersonDropdown('kin-person1', 'اختر الأول...');
+            populatePersonDropdown('kin-person2', 'اختر الثاني...');
             document.getElementById('kinship-result').classList.add('hidden');
-            const modal = document.getElementById('kinship-modal');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            document.body.classList.add('modal-active');
+            showModal('kinship-modal');
         }
-
-        function closeKinshipModal() {
-            const modal = document.getElementById('kinship-modal');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            document.body.classList.remove('modal-active');
-        }
+        function closeKinshipModal() { hideModal('kinship-modal'); }
 
         function getAncestorsPath(pId) {
-            const path = [];
-            let current = familyMembers.find(m => m.id === pId);
-            while (current) {
-                path.push(current);
-                current = familyMembers.find(m => m.id === current.parentId);
+            const path = []; let current = getMember(pId); const visited = new Set();
+            while (current && !visited.has(current.id)) {
+                visited.add(current.id); path.push(current); current = getMember(current.parentId);
             }
             return path;
         }
@@ -1144,50 +933,24 @@
             const id1 = document.getElementById('kin-person1').value;
             const id2 = document.getElementById('kin-person2').value;
             const resultBox = document.getElementById('kinship-result');
-
-            if (!id1 || !id2) {
-                alert("يرجى اختيار كلا الشخصين أولاً!");
-                return;
-            }
-
-            if (id1 === id2) {
-                alert("لقد اخترت نفس الشخص!");
-                return;
-            }
-
-            const path1 = getAncestorsPath(id1);
-            const path2 = getAncestorsPath(id2);
-
-            const p1 = path1[0];
-            const p2 = path2[0];
-
-            let commonAncestor = null;
-            let dist1 = -1;
-            let dist2 = -1;
-
+            if (!id1 || !id2) return alert("اختر الشخصين!");
+            if (id1 === id2) return alert("نفس الشخص!");
+            const path1 = getAncestorsPath(id1), path2 = getAncestorsPath(id2);
+            const p1 = path1[0], p2 = path2[0];
+            let commonAncestor = null, dist1 = -1, dist2 = -1;
             for (let i = 0; i < path1.length; i++) {
                 for (let j = 0; j < path2.length; j++) {
-                    if (path1[i].id === path2[j].id) {
-                        commonAncestor = path1[i];
-                        dist1 = i;
-                        dist2 = j;
-                        break;
-                    }
+                    if (path1[i].id === path2[j].id) { commonAncestor = path1[i]; dist1 = i; dist2 = j; break; }
                 }
                 if (commonAncestor) break;
             }
-
             if (!commonAncestor) {
-                document.getElementById('kin-title').textContent = "لا توجد صلة قرابة ملموسة";
-                document.getElementById('kin-detail').textContent = "لم يتم العثور على أجداد مشتركين مسجلين بين هذين الشخصين في الشجرة.";
+                document.getElementById('kin-title').textContent = "لا صلة قرابة";
+                document.getElementById('kin-detail').textContent = "لا يوجد أجداد مشتركون مسجلون.";
                 document.getElementById('kin-path').textContent = "";
-                resultBox.classList.remove('hidden');
-                return;
+                resultBox.classList.remove('hidden'); return;
             }
-
-            let relationStr = "";
-            let detailStr = "";
-
+            let relationStr = "", detailStr = "";
             if (dist1 === 0) {
                 if (dist2 === 1) relationStr = p1.gender === 'male' ? "والد (أب)" : "والدة (أم)";
                 else if (dist2 === 2) relationStr = p1.gender === 'male' ? "جد مباشر" : "جدة مباشرة";
@@ -1199,59 +962,1123 @@
                 else relationStr = `حفيد من الدرجة (${dist1})`;
                 detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name}`;
             } else if (dist1 === 1 && dist2 === 1) {
-                relationStr = (p1.gender === 'male' ? "أخ" : "أخت") + " شقيق/ة أو من الأب";
-                detailStr = `${p1.name} و ${p2.name} إخوة (والدهما المشترك: ${commonAncestor.name})`;
+                relationStr = (p1.gender === 'male' ? "أخ" : "أخت") + " شقيق/ة";
+                detailStr = `${p1.name} و ${p2.name} إخوة (الأب: ${commonAncestor.name})`;
             } else if (dist1 === 1 && dist2 === 2) {
                 relationStr = p1.gender === 'male' ? "عم / خال" : "عمة / خالة";
-                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name} (الجد المشترك: ${commonAncestor.name})`;
+                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name}`;
             } else if (dist1 === 2 && dist2 === 1) {
                 relationStr = p1.gender === 'male' ? "ابن أخ / ابن أخت" : "ابنة أخ / ابنة أخت";
-                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name} (الجد المشترك: ${commonAncestor.name})`;
+                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name}`;
             } else if (dist1 === 2 && dist2 === 2) {
                 relationStr = p1.gender === 'male' ? "ابن عم / ابن عمة" : "ابنة عم / ابنة عمة";
-                detailStr = `${p1.name} و ${p2.name} أبناء عمومة من الدرجة الأولى (الجد المشترك: ${commonAncestor.name})`;
+                detailStr = `${p1.name} و ${p2.name} أبناء عمومة`;
             } else {
-                relationStr = "أبناء عمومة / أقارب درجة ثانية أو أبعد";
-                detailStr = `${p1.name} و ${p2.name} يلتقيان عند الجد المشترك (${commonAncestor.name}).`;
+                const totalDist = dist1 + dist2 - 2;
+                relationStr = `أقارب درجة ${totalDist}`;
+                detailStr = `${p1.name} و ${p2.name} يلتقيان عند (${commonAncestor.name})`;
             }
-
-            document.getElementById('kin-title').textContent = "صلة القرابة: " + relationStr;
+            document.getElementById('kin-title').textContent = "القرابة: " + relationStr;
             document.getElementById('kin-detail').textContent = detailStr;
             document.getElementById('kin-path').textContent = `الجد المشترك: ${commonAncestor.name}`;
             resultBox.classList.remove('hidden');
         }
 
-        // Search Operations
+        function handleSearchDebounced() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !input.value.trim());
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(handleSearch, 250);
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            handleSearch();
+        }
+
         function handleSearch() {
             const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const counterEl = document.getElementById('search-results-counter');
+            document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
             if (!query) {
-                preserveScrollAndRender(renderTree);
-                return;
+                if (counterEl) counterEl.classList.add('hidden');
+                preserveScrollAndRender(renderTree); return;
             }
-
             const matchedIds = new Set();
             familyMembers.forEach(m => {
                 if (m.name.toLowerCase().includes(query) ||
-                   (m.residence && m.residence.toLowerCase().includes(query)) ||
-                   (m.notes && m.notes.toLowerCase().includes(query))) {
+                    (m.residence && m.residence.toLowerCase().includes(query)) ||
+                    (m.notes && m.notes.toLowerCase().includes(query))) {
                     matchedIds.add(m.id);
-
-                    let curr = m;
-                    while (curr && curr.parentId) {
-                        collapsedIds.delete(curr.parentId);
-                        curr = familyMembers.find(p => p.id === curr.parentId);
+                    let curr = m; const visited = new Set();
+                    while (curr && curr.parentId && !visited.has(curr.id)) {
+                        visited.add(curr.id); collapsedIds.delete(curr.parentId);
+                        curr = getMember(curr.parentId);
                     }
                 }
             });
-
             preserveScrollAndRender(renderTree);
+            requestAnimationFrame(() => {
+                matchedIds.forEach(id => {
+                    const wrapper = document.getElementById(`node-${id}`);
+                    if (wrapper) {
+                        const card = wrapper.querySelector(':scope > div');
+                        if (card) card.classList.add('search-highlight');
+                    }
+                });
+                if (counterEl) {
+                    if (matchedIds.size > 0) {
+                        counterEl.textContent = `نتائج: ${matchedIds.size}`;
+                        counterEl.classList.remove('hidden');
+                    } else {
+                        counterEl.textContent = 'لا نتائج';
+                        counterEl.classList.remove('hidden');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شجرة عائلة موسى محمد الفكي سعد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f8fafc; --dot-color: #e2e8f0; --line-color: #cbd5e1;
+            --card-bg: #ffffff; --text-main: #1e293b; --muted-text: #64748b;
+            --border-color: #e2e8f0; --header-bg: #0f172a; --accent: #059669;
+        }
+        body[data-theme="dark"] {
+            --bg-main: #0b1120; --dot-color: #1e293b; --line-color: #334155;
+            --card-bg: #1e293b; --text-main: #f1f5f9; --muted-text: #94a3b8;
+            --border-color: #334155; --header-bg: #020617; --accent: #10b981;
+        }
+        body[data-theme="emerald"] {
+            --bg-main: #f0fdf4; --dot-color: #bbf7d0; --line-color: #86efac;
+            --card-bg: #ffffff; --text-main: #064e3b; --muted-text: #047857;
+            --border-color: #a7f3d0; --header-bg: #064e3b; --accent: #059669;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-main); color: var(--text-main);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .bg-pattern {
+            background-color: var(--bg-main);
+            background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .themed-header { background-color: var(--header-bg); }
+        .themed-card { background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-main); }
+        .tree-line-v { position: absolute; right: 19px; top: 0; bottom: 0; width: 2px; background-color: var(--line-color); }
+        .tree-item { position: relative; }
+        .tree-item::before { content: ""; position: absolute; right: -17px; top: 20px; width: 16px; height: 2px; background-color: var(--line-color); }
+        .tree-item:last-child > .tree-line-v-fix { position: absolute; right: -19px; top: 20px; bottom: 0; width: 4px; background-color: var(--bg-main); }
+        .gen-style-0 { background-color: #fef3c7; border-color: #f59e0b; border-right-width: 4px; }
+        .gen-style-1 { background-color: #e0f2fe; border-color: #0284c7; border-right-width: 4px; }
+        .gen-style-2 { background-color: #dcfce7; border-color: #16a34a; border-right-width: 4px; }
+        .gen-style-3 { background-color: #f3e8ff; border-color: #9333ea; border-right-width: 4px; }
+        .gen-style-4 { background-color: #ffe4e6; border-color: #e11d48; border-right-width: 4px; }
+        .gen-style-5 { background-color: #ffedd5; border-color: #ea580c; border-right-width: 4px; }
+        body[data-theme="dark"] .gen-style-0 { background-color: rgba(245,158,11,0.22); border-color:#f59e0b; }
+        body[data-theme="dark"] .gen-style-1 { background-color: rgba(2,132,199,0.24); border-color:#38bdf8; }
+        body[data-theme="dark"] .gen-style-2 { background-color: rgba(22,163,74,0.24); border-color:#4ade80; }
+        body[data-theme="dark"] .gen-style-3 { background-color: rgba(147,51,234,0.24); border-color:#c084fc; }
+        body[data-theme="dark"] .gen-style-4 { background-color: rgba(225,29,72,0.24); border-color:#fb7185; }
+        body[data-theme="dark"] .gen-style-5 { background-color: rgba(234,88,12,0.24); border-color:#fb923c; }
+        .gen-chip-0 { background-color:#fde68a; color:#78350f; }
+        .gen-chip-1 { background-color:#bae6fd; color:#0c4a6e; }
+        .gen-chip-2 { background-color:#bbf7d0; color:#14532d; }
+        .gen-chip-3 { background-color:#e9d5ff; color:#581c87; }
+        .gen-chip-4 { background-color:#fecdd3; color:#881337; }
+        .gen-chip-5 { background-color:#fed7aa; color:#7c2d12; }
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow: hidden; }
+        .badge-male { background-color:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
+        .badge-female { background-color:#fce7f3; color:#9d174d; border:1px solid #f9a8d4; }
+        .male-node { border-right-color:#3b82f6 !important; }
+        .female-node { border-right-color:#ec4899 !important; }
+        body[data-theme="dark"] .male-node { background-color: rgba(30,58,138,0.35); border-color: rgba(96,165,250,0.45); }
+        body[data-theme="dark"] .female-node { background-color: rgba(131,24,67,0.35); border-color: rgba(244,114,182,0.45); }
+        body[data-theme="dark"] .modal-box { background-color:#1e293b; color:#f1f5f9; border:1px solid #334155; }
+        body[data-theme="dark"] .modal-box input,
+        body[data-theme="dark"] .modal-box select,
+        body[data-theme="dark"] .modal-box textarea { background-color:#0f172a; color:#f1f5f9; border-color:#475569; }
+        body[data-theme="dark"] .modal-box label { color:#e2e8f0; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--accent); outline-offset: 2px;
+        }
+        .search-highlight {
+            box-shadow: 0 0 0 3px #10b981, 0 0 12px rgba(16,185,129,0.6) !important;
+            animation: pulse-highlight 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse-highlight {
+            0%,100% { box-shadow: 0 0 0 3px #10b981, 0 0 12px rgba(16,185,129,0.6); }
+            50% { box-shadow: 0 0 0 4px #10b981, 0 0 18px rgba(16,185,129,0.9); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+        }
+        @media print {
+            header, .sticky, #search-input, #generation-legend, button, .no-print { display: none !important; }
+            #full-tree-section { border: none !important; box-shadow: none !important; }
+            body { background: white !important; color: black !important; }
+            .tree-item { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen flex flex-col" data-theme="light">
 
-            document.querySelectorAll('#tree-container .font-bold').forEach(el => {
-                if (matchedIds.size > 0 && Array.from(matchedIds).some(id => {
-                    const mem = familyMembers.find(m => m.id === id);
-                    return mem && el.textContent.includes(mem.name);
-                })) {
-                    el.closest('div').parentElement.classList.add('ring-2', 'ring-emerald-500');
+    <header class="themed-header text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="bg-emerald-600 p-2 rounded-lg">
+                    <i class="fa-solid fa-tree text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">شجرة عائلة موسى محمد الفكي سعد</h1>
+                    <p class="text-xs text-slate-300">نظام إدارة العائلة المدمج</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-black/25 px-3 py-1.5 rounded-lg text-xs border border-white/15">
+                <span>الإجمالي: <strong id="stat-total" class="text-emerald-300">0</strong></span>
+                <span class="opacity-40">|</span>
+                <span>ذكور: <strong id="stat-males" class="text-blue-300">0</strong></span>
+                <span class="opacity-40">|</span>
+                <span>إناث: <strong id="stat-females" class="text-pink-300">0</strong></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openAuthModal()" id="btn-admin-panel" class="bg-amber-600 hover:bg-amber-700 text-white text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1 shadow transition">
+                    <i class="fa-solid fa-user-shield"></i> <span id="admin-btn-text">إدارة</span>
+                </button>
+                <button onclick="checkAuthAndRun(openAddModal)" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1 shadow transition">
+                    <i class="fa-solid fa-plus"></i> إضافة
+                </button>
+                <button onclick="openKinshipModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-3 py-2 rounded-lg font-bold flex items-center gap-1 shadow transition">
+                    <i class="fa-solid fa-people-arrows"></i> القرابة
+                </button>
+                <button onclick="toggleCollapseAll()" class="bg-white/15 hover:bg-white/25 text-xs px-3 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-compress"></i> <span id="toggle-all-text">طي الكل</span>
+                </button>
+                <button onclick="checkAuthAndRun(exportTree)" class="bg-white/15 hover:bg-white/25 text-xs p-2 rounded-lg transition" title="تصدير">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button onclick="checkAuthAndRun(() => document.getElementById('import-file').click())" class="bg-white/15 hover:bg-white/25 text-xs p-2 rounded-lg transition" title="استيراد">
+                    <i class="fa-solid fa-upload"></i>
+                </button>
+                <input type="file" id="import-file" accept=".json" hidden onchange="importTree(event)">
+                <button onclick="window.print()" class="bg-white/15 hover:bg-white/25 text-xs p-2 rounded-lg transition no-print" title="طباعة">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+                <button onclick="checkAuthAndRun(confirmResetData)" class="bg-red-900/70 hover:bg-red-800 text-red-100 text-xs p-2 rounded-lg transition" title="إعادة تعيين">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="themed-card border-b shadow-sm sticky top-[61px] z-20 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="relative flex-1 min-w-[220px] max-w-md">
+                <i class="fa-solid fa-search absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="search-input" oninput="handleSearchDebounced()" placeholder="بحث..." class="w-full pr-9 pl-9 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 text-xs" title="مسح">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="search-results-counter" class="hidden text-xs font-bold px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300"></div>
+            <div class="flex items-center gap-3 text-xs">
+                <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <i class="fa-solid fa-palette text-emerald-600"></i>
+                    <label for="theme-select" class="font-bold">الثيم:</label>
+                    <select id="theme-select" onchange="changeTheme(this.value)" class="bg-transparent font-bold focus:outline-none cursor-pointer">
+                        <option value="light">نهاري</option>
+                        <option value="dark">ليلي</option>
+                        <option value="emerald">زمردي</option>
+                    </select>
+                </div>
+                <span class="hidden md:inline-block opacity-75">
+                    <i class="fa-solid fa-lock text-amber-500 ml-1"></i> محمي بكلمة سر
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+        <section id="first-gen-section" class="themed-card rounded-2xl border shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-l from-emerald-900 via-teal-800 to-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i class="fa-solid fa-crown text-amber-300 text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-extrabold text-base sm:text-lg">أبناء الجيل الأول</h2>
+                        <p class="text-xs text-emerald-100/90">ذرية موسى محمد الفكي سعد</p>
+                    </div>
+                </div>
+                <span id="first-gen-count" class="bg-white/15 border border-white/20 px-3 py-1 rounded-full text-xs font-bold">0</span>
+            </div>
+            <div id="first-gen-grid" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <section id="full-tree-section" class="themed-card rounded-2xl border shadow-sm p-4 sm:p-6 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3 mb-4">
+                <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-sitemap text-emerald-600"></i>
+                    التسلسل الشجري الكامل
+                </h2>
+                <div id="generation-legend" class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+                    <span class="px-2 py-0.5 rounded gen-chip-0">ج0</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-1">ج1</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-2">ج2</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-3">ج3</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-4">ج4</span>
+                    <span class="px-2 py-0.5 rounded gen-chip-5">ج5+</span>
+                </div>
+            </div>
+            <div id="tree-container" class="pr-2 pt-1"></div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+        <div class="modal-box bg-white rounded-xl shadow-2xl max-w-sm w-full mx-4 p-5">
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fa-solid fa-user-shield text-xl"></i>
+                </div>
+                <h3 id="auth-modal-title" class="font-bold text-base">إدارة الصلاحيات</h3>
+                <p id="auth-modal-desc" class="text-xs opacity-70 mt-1">أدخل كلمة السر</p>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)">
+                <input type="password" id="auth-password-input" placeholder="كلمة السر..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg text-center mb-3">
+                <p id="auth-error" class="text-xs text-red-500 text-center mb-3 hidden">كلمة السر غير صحيحة!</p>
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs">تفعيل</button>
+                    <button type="button" onclick="closeAuthModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 py-2 rounded-lg text-xs">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Member Modal -->
+    <div id="member-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+        <div class="modal-box bg-white rounded-xl shadow-2xl max-w-lg w-full mx-4 overflow-hidden my-6">
+            <div class="themed-header text-white px-5 py-3 flex justify-between items-center">
+                <h3 id="modal-title" class="font-bold text-sm">إضافة فرد</h3>
+                <button onclick="closeMemberModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="member-form" onsubmit="saveMember(event)" class="p-5 text-xs space-y-3 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="form-id">
+                <div>
+                    <label class="block font-bold mb-1">الاسم *</label>
+                    <input type="text" id="form-name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold mb-1">الجنس *</label>
+                        <select id="form-gender" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                            <option value="male">ذكر ♂</option>
+                            <option value="female">أنثى ♀</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">الأب</label>
+                        <select id="form-parent" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold mb-1">الزوج/الزوجة</label>
+                        <input type="text" id="form-spouse" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">السكن</label>
+                        <input type="text" id="form-residence" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">ملاحظات</label>
+                    <textarea id="form-notes" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg">حفظ</button>
+                    <button type="button" onclick="closeMemberModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kinship Modal -->
+    <div id="kinship-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+        <div class="modal-box bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="bg-indigo-900 text-white px-5 py-3 flex justify-between items-center">
+                <h3 class="font-bold text-sm"><i class="fa-solid fa-people-arrows ml-1"></i> حساب القرابة</h3>
+                <button onclick="closeKinshipModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 text-xs space-y-4">
+                <div>
+                    <label class="block font-bold mb-1">الشخص الأول</label>
+                    <select id="kin-person1" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">الشخص الثاني</label>
+                    <select id="kin-person2" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
+                </div>
+                <button onclick="calculateKinship()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg">حساب</button>
+                <div id="kinship-result" class="hidden p-3 bg-indigo-50 text-slate-800 border border-indigo-200 rounded-lg space-y-2">
+                    <p class="font-bold text-indigo-900 text-sm border-b border-indigo-200 pb-1" id="kin-title"></p>
+                    <p id="kin-detail" class="text-slate-700 leading-relaxed"></p>
+                    <p id="kin-path" class="text-[11px] text-slate-500 font-mono"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+        <div class="modal-box bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="themed-header text-white p-4 flex justify-between items-start">
+                <div>
+                    <span id="view-gender-badge" class="px-2 py-0.5 rounded text-[10px] font-bold"></span>
+                    <h3 id="view-name" class="font-bold text-base mt-1"></h3>
+                </div>
+                <button onclick="closeDetailsModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-4 text-xs space-y-3">
+                <div class="grid grid-cols-2 gap-2 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <div><span class="opacity-60 block">الأب:</span><span id="view-parent" class="font-bold"></span></div>
+                    <div><span class="opacity-60 block">الزوج/الزوجة:</span><span id="view-spouse" class="font-bold"></span></div>
+                    <div class="col-span-2"><span class="opacity-60 block">السكن:</span><span id="view-residence" class="font-bold"></span></div>
+                </div>
+                <div id="view-notes-box" class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-slate-800">
+                    <span class="text-amber-800 font-bold block mb-0.5"><i class="fa-solid fa-sticky-note ml-1"></i> ملاحظات:</span>
+                    <p id="view-notes"></p>
+                </div>
+                <div>
+                    <span class="font-bold block mb-1">الأبناء المباشرون:</span>
+                    <div id="view-children-list" class="flex flex-wrap gap-1"></div>
+                </div>
+                <div class="flex gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+                    <button id="btn-edit-member" onclick="checkAuthAndRun(editCurrentMember)" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-1.5 rounded-lg"><i class="fa-solid fa-pen"></i> تعديل</button>
+                    <button id="btn-add-child" onclick="checkAuthAndRun(addChildToCurrent)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 rounded-lg"><i class="fa-solid fa-child"></i> إضافة ابن</button>
+                    <button id="btn-delete-member" onclick="checkAuthAndRun(deleteCurrentMember)" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_FAMILY = [
+            { id:"root", name:"موسى محمد الفكي سعد", gender:"male", parentId:null, spouse:"", residence:"", notes:"مؤسس العائلة" },
+            { id:"sitna", name:"ستنا موسى", gender:"female", parentId:"root", spouse:"محمد ود سعد", residence:"", notes:"" },
+            { id:"riya", name:"ريا موسى", gender:"female", parentId:"root", spouse:"حسن ود سعد", residence:"", notes:"" },
+            { id:"amna", name:"آمنة موسى", gender:"female", parentId:"root", spouse:"أحمد ود علي", residence:"", notes:"" },
+            { id:"zeinab", name:"زينب موسى", gender:"female", parentId:"root", spouse:"مختار ود عمر", residence:"", notes:"" },
+            { id:"noor", name:"نور الدائم موسى", gender:"male", parentId:"root", spouse:"بتول مصطفى إبراهيم", residence:"", notes:"" },
+            { id:"mohamed", name:"محمد موسى", gender:"male", parentId:"root", spouse:"الجاز / نعيمة / بتول العبيد", residence:"", notes:"تزوج ثلاث نساء" },
+            { id:"tayyeb", name:"الطيب موسى", gender:"male", parentId:"root", spouse:"حليمة / خلود", residence:"", notes:"" },
+            { id:"saad", name:"سعد موسى", gender:"male", parentId:"root", spouse:"بتول / بخيتة", residence:"", notes:"" },
+            { id:"sitna_ahmed", name:"أحمد محمد ود سعد", gender:"male", parentId:"sitna", spouse:"", residence:"", notes:"" },
+            { id:"sitna_omer", name:"عمر محمد ود سعد", gender:"male", parentId:"sitna", spouse:"", residence:"", notes:"" },
+            { id:"sitna_zeinab", name:"زينب محمد ود سعد", gender:"female", parentId:"sitna", spouse:"", residence:"", notes:"" },
+            { id:"riya_roqaya", name:"رقية حسن ود سعد", gender:"female", parentId:"riya", spouse:"مصطفى إبراهيم", residence:"", notes:"" },
+            { id:"riya_saad", name:"سعد حسن ود سعد", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"riya_musa", name:"موسى حسن ود سعد", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"riya_mohamed", name:"محمد حسن ود سعد", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"riya_hasab", name:"حسب الرسول حسن", gender:"male", parentId:"riya", spouse:"", residence:"", notes:"" },
+            { id:"amna_aisha", name:"عائشة أحمد ود علي", gender:"female", parentId:"amna", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_omer", name:"عمر مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_mustafa", name:"مصطفى مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_ali", name:"علي مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_tayyeb", name:"الطيب مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_siddiq", name:"الصديق مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_ameen", name:"الأمين مختار", gender:"male", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_amna", name:"آمنة مختار", gender:"female", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"zeinab_riya", name:"ريا مختار", gender:"female", parentId:"zeinab", spouse:"", residence:"", notes:"" },
+            { id:"noor_othman", name:"عثمان نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_musa", name:"موسى نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_zubaida", name:"زبيدة نور الدائم", gender:"female", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_sirr", name:"سر الختم نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_hassan", name:"حسن نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_moawiya", name:"معاوية نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_shaikh", name:"الشيخ إدريس نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"noor_badr", name:"بدر نور الدائم", gender:"male", parentId:"noor", spouse:"", residence:"", notes:"" },
+            { id:"othman_hisham", name:"هشام عثمان", gender:"male", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"othman_hassan", name:"حسن عثمان", gender:"male", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"othman_rehab", name:"رحاب عثمان", gender:"female", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"othman_mohamed", name:"محمد عثمان", gender:"male", parentId:"noor_othman", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_essam", name:"عصام موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_fadia", name:"فادية موسى", gender:"female", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_saad", name:"سعد موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_hasabu", name:"حسبو موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_alnour", name:"النور موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_mohamed", name:"محمد موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"mnoor_youssef", name:"يوسف موسى", gender:"male", parentId:"noor_musa", spouse:"", residence:"", notes:"" },
+            { id:"moa_hassan", name:"حسن معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_sabah", name:"صباح معاوية", gender:"female", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_ahmed", name:"أحمد معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_mohamed", name:"محمد معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_shaikh", name:"الشيخ معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_musa", name:"موسى معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_abbas", name:"عباس معاوية", gender:"male", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"moa_amna", name:"آمنة معاوية", gender:"female", parentId:"noor_moawiya", spouse:"", residence:"", notes:"" },
+            { id:"zub_sulaiman", name:"سليمان زبيدة", gender:"male", parentId:"noor_zubaida", spouse:"", residence:"", notes:"" },
+            { id:"badr_baraa", name:"البراء بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_anas", name:"أنس بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_ibrahim", name:"إبراهيم بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_owab", name:"أواب بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"badr_ubai", name:"أوبي بدر", gender:"male", parentId:"noor_badr", spouse:"", residence:"", notes:"" },
+            { id:"hassan_falah", name:"فلاح حسن", gender:"male", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_omer", name:"عمر حسن", gender:"male", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_mohamed", name:"محمد حسن", gender:"male", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_anfal", name:"أنفال حسن", gender:"female", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"hassan_khadija", name:"خديجة حسن", gender:"female", parentId:"noor_hassan", spouse:"", residence:"", notes:"" },
+            { id:"moh_elsayyid", name:"السيد محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_zeinab", name:"زينب محمد موسى", gender:"female", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_musa", name:"موسى محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_fatima", name:"فاطمة محمد موسى", gender:"female", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_tayyeb", name:"الطيب محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_mustafa", name:"مصطفى محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_saad", name:"سعد محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_hassan", name:"حسن محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"moh_omer", name:"عمر محمد موسى", gender:"male", parentId:"mohamed", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_mustafa", name:"مصطفى السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_mohamed", name:"محمد السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_tayyeb", name:"الطيب السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_omer", name:"عمر السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_waddah", name:"وضاح السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_bakri", name:"بكري السيد", gender:"male", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_wafaa", name:"وفاء السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_zeinab", name:"زينب السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_safaa", name:"صفاء السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"sayyid_riya", name:"ريا السيد", gender:"female", parentId:"moh_elsayyid", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_mohamed", name:"محمد موسى", gender:"male", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_moumen", name:"مؤمن موسى", gender:"male", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_hassan", name:"حسن موسى", gender:"male", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_shimaa", name:"شيماء موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_malaz", name:"ملاز موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_eithar", name:"إيثار موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"musa_m_asrar", name:"أسرار موسى", gender:"female", parentId:"moh_musa", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_m_khalifa", name:"خليفة الطيب", gender:"male", parentId:"moh_tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_m_mosaab", name:"مصعب الطيب", gender:"male", parentId:"moh_tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_m_amna", name:"آمنة الطيب", gender:"female", parentId:"moh_tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_tawfiq", name:"توفيق مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_mohamed", name:"محمد مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_ahmed", name:"أحمد مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_tayyeb", name:"الطيب مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_khaled", name:"خالد مصطفى", gender:"male", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_walaa", name:"ولاء مصطفى", gender:"female", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"mustafa_m_eelaf", name:"إيلاف مصطفى", gender:"female", parentId:"moh_mustafa", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_omer", name:"عمر الطيب", gender:"male", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_saad", name:"سعد الطيب", gender:"male", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_khadija", name:"خديجة الطيب", gender:"female", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_roqaya", name:"رقية الطيب", gender:"female", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"tayyeb_zeinab", name:"زينب الطيب", gender:"female", parentId:"tayyeb", spouse:"", residence:"", notes:"" },
+            { id:"saad_riya", name:"ريا سعد", gender:"female", parentId:"saad", spouse:"", residence:"", notes:"" },
+            { id:"saad_tahira", name:"طاهرة سعد", gender:"female", parentId:"saad", spouse:"", residence:"", notes:"" },
+            { id:"saad_musa", name:"موسى سعد", gender:"male", parentId:"saad", spouse:"", residence:"", notes:"" },
+            { id:"saad_tayyeb", name:"الطيب سعد", gender:"male", parentId:"saad", spouse:"", residence:"", notes:"" }
+        ];
+
+        const AUTH_PASS_HASH_FALLBACK = "alaliven";
+        const AUTH_PASS_HASH = null;
+        const STORAGE_KEY = "family_tree_musa_data";
+        const THEME_KEY = "family_tree_theme";
+        const SYNC_SIGNAL_KEY = "family_tree_apk_bg_sync";
+        const CHANNEL_NAME = "family_tree_apk_sync_channel";
+
+        let isAuthenticated = false, pendingAction = null, syncChannel = null;
+        let familyMembers = [], collapsedIds = new Set(), selectedMemberId = null;
+        let childrenMap = new Map(), rootMap = new Map();
+        let searchTimer = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTheme(); loadFamilyData(); rebuildMaps();
+            renderFirstGenerationHome(); renderTree(); updateStats();
+            updateAdminButtonState(); initSilentBackgroundSync();
+        });
+
+        async function sha256(str) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function rebuildMaps() {
+            childrenMap.clear(); rootMap.clear();
+            familyMembers.forEach(m => {
+                rootMap.set(m.id, m);
+                if (m.parentId) {
+                    if (!childrenMap.has(m.parentId)) childrenMap.set(m.parentId, []);
+                    childrenMap.get(m.parentId).push(m);
+                }
+            });
+        }
+        function getChildren(id) { return childrenMap.get(id) || []; }
+        function getMember(id) { return rootMap.get(id); }
+
+        function preserveScrollAndRender(renderFn, anchorId = null) {
+            const treeSection = document.getElementById('full-tree-section');
+            const secLeft = treeSection ? treeSection.scrollLeft : 0;
+            let anchorEl = anchorId ? document.getElementById(`node-${anchorId}`) : null;
+            let anchorOffset = anchorEl ? anchorEl.getBoundingClientRect().top : null;
+            renderFn();
+            requestAnimationFrame(() => {
+                if (treeSection) treeSection.scrollLeft = secLeft;
+                if (anchorId && anchorOffset !== null) {
+                    const newEl = document.getElementById(`node-${anchorId}`);
+                    if (newEl) {
+                        const diff = newEl.getBoundingClientRect().top - anchorOffset;
+                        window.scrollBy({ top: diff, behavior: 'instant' });
+                    }
+                }
+            });
+        }
+
+        function getGenStyleClass(level) { return `gen-style-${Math.min(level, 5)}`; }
+        function getGenChipClass(level) { return `gen-chip-${Math.min(level, 5)}`; }
+
+        function initSilentBackgroundSync() {
+            try {
+                if ('BroadcastChannel' in window) {
+                    syncChannel = new BroadcastChannel(CHANNEL_NAME);
+                    syncChannel.onmessage = (event) => {
+                        if (event.data && event.data.type === 'FAMILY_UPDATED') refreshAll();
+                    };
+                }
+            } catch (e) { console.warn('BroadcastChannel غير متاح:', e); }
+            window.addEventListener('storage', (event) => {
+                if (event.key === STORAGE_KEY || event.key === SYNC_SIGNAL_KEY) refreshAll();
+                else if (event.key === THEME_KEY && event.newValue) applyTheme(event.newValue, false);
+            });
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAll(); });
+        }
+
+        function refreshAll() {
+            loadFamilyData(); rebuildMaps(); renderFirstGenerationHome();
+            preserveScrollAndRender(renderTree); updateStats();
+        }
+
+        function broadcastSilentSync() {
+            const stamp = String(Date.now());
+            try {
+                localStorage.setItem(SYNC_SIGNAL_KEY, stamp);
+                if (syncChannel) syncChannel.postMessage({ type: 'FAMILY_UPDATED', timestamp: stamp });
+            } catch (e) { console.warn('Sync error:', e); }
+        }
+
+        function loadTheme() { applyTheme(localStorage.getItem(THEME_KEY) || "light", false); }
+        function changeTheme(themeName) { applyTheme(themeName, true); }
+        function applyTheme(themeName, persist) {
+            const valid = ["light", "dark", "emerald"];
+            const chosen = valid.includes(themeName) ? themeName : "light";
+            document.body.setAttribute("data-theme", chosen);
+            const selector = document.getElementById("theme-select");
+            if (selector) selector.value = chosen;
+            if (persist) localStorage.setItem(THEME_KEY, chosen);
+        }
+
+        function showModal(id) {
+            document.getElementById(id).classList.remove('opacity-0', 'pointer-events-none');
+            document.body.classList.add('modal-active');
+        }
+        function hideModal(id) {
+            document.getElementById(id).classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('modal-active');
+        }
+
+        function updateAdminButtonState() {
+            const btn = document.getElementById('btn-admin-panel');
+            const label = document.getElementById('admin-btn-text');
+            if (!btn || !label) return;
+            if (isAuthenticated) {
+                btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+                btn.classList.add('bg-emerald-700', 'hover:bg-emerald-800');
+                label.textContent = "إدارة (مفعّل)";
+            } else {
+                btn.classList.remove('bg-emerald-700', 'hover:bg-emerald-800');
+                btn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+                label.textContent = "إدارة";
+            }
+        }
+
+        function checkAuthAndRun(callback) {
+            if (isAuthenticated) callback();
+            else { pendingAction = callback; openAuthModal(); }
+        }
+
+        function openAuthModal() {
+            document.getElementById('auth-password-input').value = '';
+            document.getElementById('auth-error').classList.add('hidden');
+            document.getElementById('auth-modal-title').textContent = isAuthenticated ? "وضع الإدارة مفعّل" : "إدارة الصلاحيات";
+            document.getElementById('auth-modal-desc').textContent = isAuthenticated
+                ? "تم التحقق مسبقاً." : "أدخل كلمة السر";
+            showModal('auth-modal');
+            setTimeout(() => document.getElementById('auth-password-input').focus(), 100);
+        }
+        function closeAuthModal() { hideModal('auth-modal'); pendingAction = null; }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const pass = document.getElementById('auth-password-input').value;
+            let ok = false;
+            if (AUTH_PASS_HASH) {
+                try { ok = (await sha256(pass)) === AUTH_PASS_HASH; }
+                catch (err) { ok = (pass === AUTH_PASS_HASH_FALLBACK); }
+            } else { ok = (pass === AUTH_PASS_HASH_FALLBACK); }
+            if (ok) {
+                isAuthenticated = true; updateAdminButtonState(); closeAuthModal();
+                if (pendingAction) { const a = pendingAction; pendingAction = null; a(); }
+            } else { document.getElementById('auth-error').classList.remove('hidden'); }
+        }
+
+        function loadFamilyData() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    familyMembers = Array.isArray(parsed) ? parsed : [...DEFAULT_FAMILY];
+                } catch (e) { familyMembers = [...DEFAULT_FAMILY]; }
+            } else {
+                familyMembers = [...DEFAULT_FAMILY];
+                saveDataToStorage(false);
+            }
+        }
+
+        function saveDataToStorage(notify = true) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(familyMembers));
+            rebuildMaps(); updateStats();
+            if (notify) broadcastSilentSync();
+        }
+
+        function confirmResetData() {
+            if (confirm("إعادة الشجرة للشكل الأصلي؟")) {
+                familyMembers = [...DEFAULT_FAMILY];
+                saveDataToStorage(); renderFirstGenerationHome();
+                preserveScrollAndRender(renderTree);
+            }
+        }
+
+        function exportTree() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(familyMembers, null, 2));
+            const a = document.createElement('a');
+            a.href = dataStr;
+            a.download = `شجرة_العائلة_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a); a.click(); a.remove();
+        }
+
+        function importTree(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!Array.isArray(data) || !data.every(m => m && m.id && m.name))
+                        throw new Error("بنية الملف غير صحيحة");
+                    if (!confirm(`سيتم استبدال ${familyMembers.length} فرداً بـ ${data.length} فرداً. متابعة؟`)) return;
+                    familyMembers = data;
+                    saveDataToStorage(true); renderFirstGenerationHome();
+                    preserveScrollAndRender(renderTree);
+                    alert("تم الاستيراد بنجاح!");
+                } catch (err) { alert("ملف JSON غير صالح: " + err.message); }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').textContent = familyMembers.length;
+            document.getElementById('stat-males').textContent = familyMembers.filter(m => m.gender === 'male').length;
+            document.getElementById('stat-females').textContent = familyMembers.filter(m => m.gender === 'female').length;
+        }
+
+        function renderFirstGenerationHome() {
+            const grid = document.getElementById('first-gen-grid');
+            const countBadge = document.getElementById('first-gen-count');
+            if (!grid || !countBadge) return;
+            const firstGen = familyMembers.filter(m => m.parentId === "root");
+            countBadge.textContent = `${firstGen.length} من الأبناء`;
+            grid.innerHTML = '';
+            firstGen.forEach((person, idx) => {
+                const isMale = person.gender === 'male';
+                const directChildren = getChildren(person.id);
+                const card = document.createElement('div');
+                card.className = `rounded-xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between gap-3 gen-style-1 ${isMale ? 'male-node' : 'female-node'}`;
+                const genderBadge = isMale
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold badge-male"><i class="fa-solid fa-mars"></i> ذكر</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold badge-female"><i class="fa-solid fa-venus"></i> أنثى</span>`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded gen-chip-1">الجيل الأول #${idx + 1}</span>
+                            ${genderBadge}
+                        </div>
+                        <h3 class="font-extrabold text-sm sm:text-base mb-1">${person.name}</h3>
+                        ${person.spouse ? `<p class="text-xs opacity-80"><i class="fa-solid fa-ring text-amber-500 ml-1"></i>${person.spouse}</p>` : `<p class="text-xs opacity-60">الجيل الأول المباشر</p>`}
+                    </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-black/10 text-xs">
+                        <span class="font-bold opacity-80"><i class="fa-solid fa-children text-emerald-700 ml-1"></i>${directChildren.length} أبناء</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="openDetailsModal('${person.id}')" class="bg-white/90 hover:bg-white text-slate-800 border border-slate-300 px-2.5 py-1 rounded-lg text-[11px] font-bold transition">التفاصيل</button>
+                            <button type="button" onclick="focusBranchInTree('${person.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold transition">الفرع</button>
+                        </div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function focusBranchInTree(memberId) {
+            let curr = getMember(memberId);
+            const visited = new Set();
+            while (curr && !visited.has(curr.id)) {
+                visited.add(curr.id);
+                collapsedIds.delete(curr.id);
+                if (curr.parentId) collapsedIds.delete(curr.parentId);
+                curr = getMember(curr.parentId);
+            }
+            document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
+            renderTree();
+            const targetEl = document.getElementById(`node-${memberId}`);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderTree() {
+            const container = document.getElementById('tree-container');
+            container.innerHTML = '';
+            const roots = familyMembers.filter(m => !m.parentId);
+            if (roots.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 themed-card rounded-xl shadow-sm border"><i class="fa-solid fa-tree text-4xl text-slate-300 mb-2"></i><p class="opacity-70 font-bold">لا يوجد أفراد</p><button onclick="checkAuthAndRun(openAddModal)" class="mt-3 bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold">إضافة مؤسس</button></div>`;
+                return;
+            }
+            const treeWrapper = document.createElement('div');
+            treeWrapper.className = "space-y-4";
+            roots.forEach(root => treeWrapper.appendChild(buildVerticalNode(root, 0)));
+            container.appendChild(treeWrapper);
+        }
+
+        function buildVerticalNode(member, genLevel = 0) {
+            const children = getChildren(member.id);
+            const hasChildren = children.length > 0;
+            const isCollapsed = collapsedIds.has(member.id);
+            const isMale = member.gender === 'male';
+            const wrapper = document.createElement('div');
+            wrapper.id = `node-${member.id}`;
+            wrapper.className = "tree-item relative";
+            const card = document.createElement('div');
+            card.className = `inline-flex items-center gap-2 p-2 px-3 rounded-lg border shadow-sm cursor-pointer transition hover:shadow-md ${getGenStyleClass(genLevel)}`;
+            card.onclick = () => openDetailsModal(member.id);
+            const genBadge = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${getGenChipClass(genLevel)}">ج${genLevel}</span>`;
+            const genderTag = isMale
+                ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold badge-male"><i class="fa-solid fa-mars text-[10px]"></i> ذكر</span>`
+                : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold badge-female"><i class="fa-solid fa-venus text-[10px]"></i> أنثى</span>`;
+            const spouseBadge = member.spouse ? `<span class="text-[10px] text-slate-800 bg-white/90 px-1.5 py-0.5 rounded border border-slate-200"><i class="fa-solid fa-ring text-amber-500 text-[9px] ml-0.5"></i>${member.spouse}</span>` : '';
+            const residenceBadge = member.residence ? `<span class="text-[10px] text-emerald-900 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200"><i class="fa-solid fa-location-dot text-[9px] ml-0.5"></i>${member.residence}</span>` : '';
+            const childrenCountBadge = hasChildren ? `<span class="text-[10px] font-bold bg-black/10 px-1.5 py-0.5 rounded">${children.length} أبناء</span>` : '';
+            card.innerHTML = `${genBadge}${genderTag}<div class="flex flex-wrap items-center gap-2"><span class="font-bold text-xs">${member.name}</span>${childrenCountBadge}${spouseBadge}${residenceBadge}</div>`;
+            if (hasChildren) {
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = "button";
+                toggleBtn.className = "mr-1 w-5 h-5 flex items-center justify-center bg-white text-slate-700 border border-slate-300 rounded text-[10px] hover:bg-slate-100";
+                toggleBtn.innerHTML = isCollapsed ? '<i class="fa-solid fa-plus"></i>' : '<i class="fa-solid fa-minus"></i>';
+                toggleBtn.onclick = (e) => { e.stopPropagation(); toggleCollapse(member.id); };
+                card.appendChild(toggleBtn);
+            }
+            wrapper.appendChild(card);
+            if (hasChildren && !isCollapsed) {
+                const childrenContainer = document.createElement('div');
+                childrenContainer.className = "pr-6 pt-2 space-y-2 relative";
+                const vLine = document.createElement('div');
+                vLine.className = "tree-line-v";
+                childrenContainer.appendChild(vLine);
+                children.forEach((child, index) => {
+                    const childNode = buildVerticalNode(child, genLevel + 1);
+                    if (index === children.length - 1) {
+                        const fix = document.createElement('div');
+                        fix.className = "tree-line-v-fix";
+                        childNode.appendChild(fix);
+                    }
+                    childrenContainer.appendChild(childNode);
+                });
+                wrapper.appendChild(childrenContainer);
+            }
+            return wrapper;
+        }
+
+        function toggleCollapse(id) {
+            if (collapsedIds.has(id)) collapsedIds.delete(id);
+            else collapsedIds.add(id);
+            preserveScrollAndRender(renderTree, id);
+        }
+
+        function toggleCollapseAll() {
+            const btnText = document.getElementById('toggle-all-text');
+            const parents = familyMembers.filter(m => getChildren(m.id).length > 0);
+            const allCollapsed = parents.length > 0 && parents.every(p => collapsedIds.has(p.id));
+            if (allCollapsed) { collapsedIds.clear(); btnText.textContent = "طي الكل"; }
+            else { parents.forEach(p => collapsedIds.add(p.id)); btnText.textContent = "بسط الكل"; }
+            preserveScrollAndRender(renderTree);
+        }
+
+        function populatePersonDropdown(selectId, placeholder = "اختر الشخص...", excludeId = null) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = `<option value="">${placeholder}</option>`;
+            familyMembers.filter(m => m.id !== excludeId).forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = `${m.name} [${m.gender === 'male' ? 'ذكر' : 'أنثى'}]` + (m.residence ? ` (${m.residence})` : '');
+                select.appendChild(opt);
+            });
+        }
+
+        function openAddModal(defaultParentId = null) {
+            document.getElementById('modal-title').textContent = defaultParentId ? "إضافة ابن / ابنة" : "إضافة فرد";
+            document.getElementById('form-id').value = "";
+            document.getElementById('form-name').value = "";
+            document.getElementById('form-gender').value = "male";
+            document.getElementById('form-spouse').value = "";
+            document.getElementById('form-residence').value = "";
+            document.getElementById('form-notes').value = "";
+            populatePersonDropdown('form-parent', '-- لا يوجد (جد أعلى) --');
+            if (defaultParentId) {
+                document.getElementById('form-parent').value = defaultParentId;
+                collapsedIds.delete(defaultParentId);
+            }
+            showModal('member-modal');
+        }
+        function closeMemberModal() { hideModal('member-modal'); }
+
+        function saveMember(e) {
+            e.preventDefault();
+            const id = document.getElementById('form-id').value;
+            const name = document.getElementById('form-name').value.trim();
+            const gender = document.getElementById('form-gender').value;
+            const parentId = document.getElementById('form-parent').value || null;
+            const spouse = document.getElementById('form-spouse').value.trim();
+            const residence = document.getElementById('form-residence').value.trim();
+            const notes = document.getElementById('form-notes').value.trim();
+            if (!name) return;
+            if (id) {
+                const index = familyMembers.findIndex(m => m.id === id);
+                if (index !== -1) familyMembers[index] = { ...familyMembers[index], name, gender, parentId, spouse, residence, notes };
+            } else {
+                const newId = "m_" + Date.now();
+                familyMembers.push({ id: newId, name, gender, parentId, spouse, residence, notes });
+                if (parentId) collapsedIds.delete(parentId);
+            }
+            saveDataToStorage(true);
+            closeMemberModal(); closeDetailsModal();
+            renderFirstGenerationHome();
+            preserveScrollAndRender(renderTree);
+        }
+
+        function openDetailsModal(id) {
+            selectedMemberId = id;
+            const member = getMember(id);
+            if (!member) return;
+            document.getElementById('view-name').textContent = member.name;
+            const gb = document.getElementById('view-gender-badge');
+            if (member.gender === 'male') {
+                gb.innerHTML = `<i class="fa-solid fa-mars"></i> ذكر`;
+                gb.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold badge-male";
+            } else {
+                gb.innerHTML = `<i class="fa-solid fa-venus"></i> أنثى`;
+                gb.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold badge-female";
+            }
+            const parent = getMember(member.parentId);
+            document.getElementById('view-parent').textContent = parent ? parent.name : 'مؤسس العائلة';
+            document.getElementById('view-spouse').textContent = member.spouse || 'غير مسجل';
+            document.getElementById('view-residence').textContent = member.residence || 'غير مسجل';
+            const notesBox = document.getElementById('view-notes-box');
+            if (member.notes) { notesBox.classList.remove('hidden'); document.getElementById('view-notes').textContent = member.notes; }
+            else notesBox.classList.add('hidden');
+            const children = getChildren(member.id);
+            const cc = document.getElementById('view-children-list');
+            cc.innerHTML = '';
+            if (children.length > 0) {
+                children.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.className = "text-[11px] bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded px-2 py-0.5 text-slate-800 transition";
+                    btn.textContent = `${c.name} (${c.gender === 'male' ? '♂' : '♀'})`;
+                    btn.onclick = () => openDetailsModal(c.id);
+                    cc.appendChild(btn);
+                });
+            } else {
+                cc.innerHTML = '<span class="opacity-60 text-[11px]">لا يوجد أبناء</span>';
+            }
+            showModal('details-modal');
+        }
+        function closeDetailsModal() { hideModal('details-modal'); }
+
+        function editCurrentMember() {
+            if (!selectedMemberId) return;
+            const member = getMember(selectedMemberId);
+            if (!member) return;
+            document.getElementById('modal-title').textContent = "تعديل";
+            document.getElementById('form-id').value = member.id;
+            document.getElementById('form-name').value = member.name;
+            document.getElementById('form-gender').value = member.gender;
+            document.getElementById('form-spouse').value = member.spouse || "";
+            document.getElementById('form-residence').value = member.residence || "";
+            document.getElementById('form-notes').value = member.notes || "";
+            populatePersonDropdown('form-parent', '-- لا يوجد (جد أعلى) --', member.id);
+            document.getElementById('form-parent').value = member.parentId || "";
+            showModal('member-modal');
+        }
+
+        function addChildToCurrent() {
+            if (!selectedMemberId) return;
+            openAddModal(selectedMemberId);
+        }
+
+        function deleteCurrentMember() {
+            if (!selectedMemberId) return;
+            const member = getMember(selectedMemberId);
+            if (!member) return;
+            if (member.id === 'root' || !member.parentId) {
+                alert("لا يمكن حذف مؤسس العائلة!"); return;
+            }
+            if (getChildren(member.id).length > 0) {
+                alert("لا يمكن الحذف، لديه أبناء!"); return;
+            }
+            if (confirm(`حذف (${member.name}) نهائياً؟`)) {
+                familyMembers = familyMembers.filter(m => m.id !== selectedMemberId);
+                saveDataToStorage(true); closeDetailsModal();
+                renderFirstGenerationHome();
+                preserveScrollAndRender(renderTree);
+            }
+        }
+
+        function openKinshipModal() {
+            populatePersonDropdown('kin-person1', 'اختر الأول...');
+            populatePersonDropdown('kin-person2', 'اختر الثاني...');
+            document.getElementById('kinship-result').classList.add('hidden');
+            showModal('kinship-modal');
+        }
+        function closeKinshipModal() { hideModal('kinship-modal'); }
+
+        function getAncestorsPath(pId) {
+            const path = []; let current = getMember(pId); const visited = new Set();
+            while (current && !visited.has(current.id)) {
+                visited.add(current.id); path.push(current); current = getMember(current.parentId);
+            }
+            return path;
+        }
+
+        function calculateKinship() {
+            const id1 = document.getElementById('kin-person1').value;
+            const id2 = document.getElementById('kin-person2').value;
+            const resultBox = document.getElementById('kinship-result');
+            if (!id1 || !id2) return alert("اختر الشخصين!");
+            if (id1 === id2) return alert("نفس الشخص!");
+            const path1 = getAncestorsPath(id1), path2 = getAncestorsPath(id2);
+            const p1 = path1[0], p2 = path2[0];
+            let commonAncestor = null, dist1 = -1, dist2 = -1;
+            for (let i = 0; i < path1.length; i++) {
+                for (let j = 0; j < path2.length; j++) {
+                    if (path1[i].id === path2[j].id) { commonAncestor = path1[i]; dist1 = i; dist2 = j; break; }
+                }
+                if (commonAncestor) break;
+            }
+            if (!commonAncestor) {
+                document.getElementById('kin-title').textContent = "لا صلة قرابة";
+                document.getElementById('kin-detail').textContent = "لا يوجد أجداد مشتركون مسجلون.";
+                document.getElementById('kin-path').textContent = "";
+                resultBox.classList.remove('hidden'); return;
+            }
+            let relationStr = "", detailStr = "";
+            if (dist1 === 0) {
+                if (dist2 === 1) relationStr = p1.gender === 'male' ? "والد (أب)" : "والدة (أم)";
+                else if (dist2 === 2) relationStr = p1.gender === 'male' ? "جد مباشر" : "جدة مباشرة";
+                else relationStr = `جد من الدرجة (${dist2})`;
+                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name}`;
+            } else if (dist2 === 0) {
+                if (dist1 === 1) relationStr = p1.gender === 'male' ? "ابن" : "ابنة";
+                else if (dist1 === 2) relationStr = p1.gender === 'male' ? "حفيد" : "حفيدة";
+                else relationStr = `حفيد من الدرجة (${dist1})`;
+                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name}`;
+            } else if (dist1 === 1 && dist2 === 1) {
+                relationStr = (p1.gender === 'male' ? "أخ" : "أخت") + " شقيق/ة";
+                detailStr = `${p1.name} و ${p2.name} إخوة (الأب: ${commonAncestor.name})`;
+            } else if (dist1 === 1 && dist2 === 2) {
+                relationStr = p1.gender === 'male' ? "عم / خال" : "عمة / خالة";
+                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name}`;
+            } else if (dist1 === 2 && dist2 === 1) {
+                relationStr = p1.gender === 'male' ? "ابن أخ / ابن أخت" : "ابنة أخ / ابنة أخت";
+                detailStr = `${p1.name} هو ${relationStr} لـ ${p2.name}`;
+            } else if (dist1 === 2 && dist2 === 2) {
+                relationStr = p1.gender === 'male' ? "ابن عم / ابن عمة" : "ابنة عم / ابنة عمة";
+                detailStr = `${p1.name} و ${p2.name} أبناء عمومة`;
+            } else {
+                const totalDist = dist1 + dist2 - 2;
+                relationStr = `أقارب درجة ${totalDist}`;
+                detailStr = `${p1.name} و ${p2.name} يلتقيان عند (${commonAncestor.name})`;
+            }
+            document.getElementById('kin-title').textContent = "القرابة: " + relationStr;
+            document.getElementById('kin-detail').textContent = detailStr;
+            document.getElementById('kin-path').textContent = `الجد المشترك: ${commonAncestor.name}`;
+            resultBox.classList.remove('hidden');
+        }
+
+        function handleSearchDebounced() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !input.value.trim());
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(handleSearch, 250);
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            handleSearch();
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const counterEl = document.getElementById('search-results-counter');
+            document.querySelectorAll('.search-highlight').forEach(el => el.classList.remove('search-highlight'));
+            if (!query) {
+                if (counterEl) counterEl.classList.add('hidden');
+                preserveScrollAndRender(renderTree); return;
+            }
+            const matchedIds = new Set();
+            familyMembers.forEach(m => {
+                if (m.name.toLowerCase().includes(query) ||
+                    (m.residence && m.residence.toLowerCase().includes(query)) ||
+                    (m.notes && m.notes.toLowerCase().includes(query))) {
+                    matchedIds.add(m.id);
+                    let curr = m; const visited = new Set();
+                    while (curr && curr.parentId && !visited.has(curr.id)) {
+                        visited.add(curr.id); collapsedIds.delete(curr.parentId);
+                        curr = getMember(curr.parentId);
+                    }
+                }
+            });
+            preserveScrollAndRender(renderTree);
+            requestAnimationFrame(() => {
+                matchedIds.forEach(id => {
+                    const wrapper = document.getElementById(`node-${id}`);
+                    if (wrapper) {
+                        const card = wrapper.querySelector(':scope > div');
+                        if (card) card.classList.add('search-highlight');
+                    }
+                });
+                if (counterEl) {
+                    if (matchedIds.size > 0) {
+                        counterEl.textContent = `نتائج: ${matchedIds.size}`;
+                        counterEl.classList.remove('hidden');
+                    } else {
+                        counterEl.textContent = 'لا نتائج';
+                        counterEl.classList.remove('hidden');
+                    }
                 }
             });
         }
